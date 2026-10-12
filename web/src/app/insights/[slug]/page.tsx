@@ -21,7 +21,7 @@ export async function generateMetadata({
 }: PageProps<'/insights/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
   const post = await getInsight(slug);
-  if (!post) return {};
+  if (!post) notFound();
   return {
     title: post.title,
     description: post.excerpt ?? undefined,

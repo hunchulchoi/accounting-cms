@@ -69,7 +69,7 @@ export function PopupLayer({ popups }: { popups: PopupEntry[] }) {
             ) : (
               <p className="truncate text-sm font-medium text-[#B91C1C]">{banner.title}</p>
             )}
-            <div className="flex shrink-0 items-center gap-3 text-xs text-[#B91C1C]/80">
+            <div className="flex shrink-0 items-center gap-3 text-xs font-medium text-[#B91C1C]">
               <button type="button" onClick={() => dismiss(banner, true)} className="h-8 hover:underline">
                 오늘 하루 보지 않기
               </button>

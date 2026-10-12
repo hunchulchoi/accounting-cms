@@ -11,7 +11,7 @@ export function StatsBand() {
       <dl className="mx-auto grid max-w-[1240px] grid-cols-2 gap-8 px-5 py-14 sm:px-8 lg:grid-cols-4 lg:px-10">
         {STATS.map((stat) => (
           <div key={stat.label} className="text-center">
-            <dt className="order-2 mt-2 text-sm text-ink-muted">{stat.label}</dt>
+            <dt className="order-2 mt-2 text-sm text-ink-secondary">{stat.label}</dt>
             <dd className="order-1 text-3xl font-bold tracking-tight text-primary sm:text-4xl">
               {stat.value}
             </dd>
