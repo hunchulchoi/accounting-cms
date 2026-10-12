@@ -58,3 +58,59 @@ test('fetchLatestInsights degrades to [] on fetch failure', async (t) => {
   t.after(() => (globalThis.fetch = orig));
   assert.deepEqual(await fetchLatestInsights(), []);
 });
+
+const memberFixture = {
+  data: [
+    {
+      id: 2,
+      documentId: 'm1',
+      name: '김철수',
+      nameEn: 'Kim Chulsoo',
+      role: 'partner',
+      department: '세무본부',
+      email: 'cs@firm.kr',
+      bio: '<p>Big4 출신 세무 전문가</p>',
+      sortOrder: 1,
+      photo: { url: 'http://minio.example/bucket/cms/kim.png' },
+      specialties: [
+        { domain: 'tax', label: '법인세' },
+        { domain: 'fas', label: 'M&A 실사' },
+      ],
+    },
+  ],
+};
+
+const historyFixture = {
+  data: [
+    { id: 3, documentId: 'h1', year: 2020, month: 3, description: '법인 설립', isMajor: true, sortOrder: 0 },
+  ],
+};
+
+test('fetchMembers maps member entries incl. specialties', async (t) => {
+  const { fetchMembers } = await import('../src/lib/strapi.ts');
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(JSON.stringify(memberFixture), { status: 200 });
+  t.after(() => (globalThis.fetch = orig));
+
+  const [m] = await fetchMembers();
+  assert.equal(m.name, '김철수');
+  assert.equal(m.photoUrl, 'http://minio.example/bucket/cms/kim.png');
+  assert.deepEqual(m.specialties, [
+    { domain: 'tax', label: '법인세' },
+    { domain: 'fas', label: 'M&A 실사' },
+  ]);
+});
+
+test('fetchHistories maps timeline entries', async (t) => {
+  const { fetchHistories } = await import('../src/lib/strapi.ts');
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(JSON.stringify(historyFixture), { status: 200 });
+  t.after(() => (globalThis.fetch = orig));
+
+  const [h] = await fetchHistories();
+  assert.equal(h.year, 2020);
+  assert.equal(h.month, 3);
+  assert.equal(h.isMajor, true);
+});

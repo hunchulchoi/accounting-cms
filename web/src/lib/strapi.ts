@@ -67,3 +67,91 @@ export async function fetchLatestInsights(limit = 3): Promise<InsightSummary[]> 
     return [];
   }
 }
+
+export interface MemberSummary {
+  id: number;
+  documentId: string;
+  name: string;
+  nameEn: string | null;
+  role: string;
+  department: string | null;
+  email: string | null;
+  bio: string | null;
+  sortOrder: number;
+  photoUrl: string | null;
+  specialties: { domain: string; label: string | null }[];
+}
+
+interface StrapiMember {
+  id: number;
+  documentId: string;
+  name: string;
+  nameEn: string | null;
+  role: string;
+  department: string | null;
+  email: string | null;
+  bio: string | null;
+  sortOrder: number;
+  photo?: { url: string } | null;
+  specialties?: { domain: string; label: string | null }[] | null;
+}
+
+export async function fetchMembers(): Promise<MemberSummary[]> {
+  const params = new URLSearchParams({
+    'populate[0]': 'photo',
+    'populate[1]': 'specialties',
+    'sort[0]': 'sortOrder:asc',
+    'sort[1]': 'name:asc',
+  });
+  try {
+    const res = await fetch(`${strapiUrl('/api/members')}?${params}`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return [];
+    const body = (await res.json()) as { data: StrapiMember[] };
+    return (body.data ?? []).map((m) => ({
+      id: m.id,
+      documentId: m.documentId,
+      name: m.name,
+      nameEn: m.nameEn,
+      role: m.role,
+      department: m.department,
+      email: m.email,
+      bio: m.bio,
+      sortOrder: m.sortOrder,
+      photoUrl: mediaUrl(m.photo?.url),
+      specialties: m.specialties ?? [],
+    }));
+  } catch {
+    return [];
+  }
+}
+
+export interface HistoryEntry {
+  id: number;
+  documentId: string;
+  year: number;
+  month: number | null;
+  description: string;
+  isMajor: boolean;
+  sortOrder: number;
+}
+
+export async function fetchHistories(): Promise<HistoryEntry[]> {
+  const params = new URLSearchParams({
+    'sort[0]': 'year:desc',
+    'sort[1]': 'month:desc',
+    'sort[2]': 'sortOrder:asc',
+    'pagination[pageSize]': '100',
+  });
+  try {
+    const res = await fetch(`${strapiUrl('/api/histories')}?${params}`, {
+      next: { revalidate: 60 },
+    });
+    if (!res.ok) return [];
+    const body = (await res.json()) as { data: HistoryEntry[] };
+    return body.data ?? [];
+  } catch {
+    return [];
+  }
+}

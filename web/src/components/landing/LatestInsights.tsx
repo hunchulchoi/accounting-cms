@@ -2,15 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { cacheLife, cacheTag } from 'next/cache';
 import { fetchLatestInsights } from '@/lib/strapi';
-
-// DESIGN.md §1.4 domain badge tokens
-const BADGES: Record<string, { label: string; className: string }> = {
-  audit: { label: '회계감사', className: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]' },
-  tax: { label: '세무자문', className: 'bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]' },
-  fas: { label: '재무자문', className: 'bg-[#FAF5FF] text-[#7E22CE] border-[#E9D5FF]' },
-  venture: { label: '스타트업', className: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]' },
-  notice: { label: '공지', className: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]' },
-};
+import { DOMAIN_BADGE_CLASS, DOMAIN_LABELS } from '@/lib/domains';
 
 const formatDate = (iso: string | null): string =>
   iso ? iso.slice(0, 10).replaceAll('-', '.') : '';
@@ -44,7 +36,8 @@ export async function LatestInsights() {
 
       <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {insights.map((post) => {
-          const badge = BADGES[post.category] ?? BADGES.notice;
+          const badgeClass = DOMAIN_BADGE_CLASS[post.category] ?? DOMAIN_BADGE_CLASS.general;
+          const badgeLabel = DOMAIN_LABELS[post.category] ?? post.category;
           return (
             <li key={post.documentId}>
               <Link
@@ -72,9 +65,9 @@ export async function LatestInsights() {
                 </div>
                 <div className="flex flex-1 flex-col p-5">
                   <span
-                    className={`inline-flex w-fit items-center rounded-md border px-2 py-0.5 text-xs font-medium ${badge.className}`}
+                    className={`inline-flex w-fit items-center rounded-md border px-2 py-0.5 text-xs font-medium ${badgeClass}`}
                   >
-                    {badge.label}
+                    {badgeLabel}
                   </span>
                   <h3 className="mt-3 line-clamp-2 text-base font-semibold leading-snug text-ink-primary">
                     {post.title}
