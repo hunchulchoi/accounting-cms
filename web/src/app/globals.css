@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/* DESIGN.md — Horizon Trust design tokens (Tailwind v4 @theme) */
+@theme {
+  /* Base & surface */
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f1f5f9;
+  --color-border-sub: #e2e8f0;
+  --color-border-main: #cbd5e1;
+
+  /* Text */
+  --color-ink-primary: #0f172a;
+  --color-ink-secondary: #334155;
+  --color-ink-muted: #64748b;
+  --color-ink-inverse: #ffffff;
+
+  /* Brand & accent */
+  --color-primary: #0a192f;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
+  --color-accent-soft: #eff6ff;
+  --color-gold: #b45309;
+  --color-gold-soft: #fef3c7;
+
+  /* Typography — Pretendard Variable + tabular numerals (DESIGN.md §2) */
+  --font-sans:
+    "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo",
+    "Noto Sans KR", "Malgun Gothic", sans-serif;
+
+  --breakpoint-mobile: 40rem;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv05" 1, "tnum" 1;
+}
+
+/* Keyboard-accessible focus ring (DESIGN.md §4.4) */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
