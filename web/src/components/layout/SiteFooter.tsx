@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { footerGroups, companyInfo } from '@/lib/nav';
-import { CopyrightYear } from './CopyrightYear';
 
 export function SiteFooter() {
   return (
@@ -50,7 +49,7 @@ export function SiteFooter() {
 
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-[1240px] px-5 py-5 text-xs text-ink-inverse/50 sm:px-8 lg:px-10">
-          © <CopyrightYear /> {companyInfo.name}. All rights reserved.
+          © {companyInfo.foundedYear} {companyInfo.name}. All rights reserved.
         </p>
       </div>
     </footer>

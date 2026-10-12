@@ -49,4 +49,5 @@ export const companyInfo = {
   address: '서울특별시 강남구 테헤란로 000',
   tel: '02-0000-0000',
   email: 'contact@example.com',
+  foundedYear: 2026,
 } as const;
