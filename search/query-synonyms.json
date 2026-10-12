@@ -1,0 +1,16 @@
+{
+  "comment": "Query-side domain synonym expansion (multi-token rules the index filter cannot express). Applied by the search query builder in issue 17/18: for each key found in the query, OR-expand with the listed terms.",
+  "rules": {
+    "외부감사": ["회계감사"],
+    "회계사무소": ["회계법인"],
+    "사업승계": ["가업승계"],
+    "내부통제": ["내부회계관리제도"],
+    "내통제": ["내부회계관리제도"],
+    "인수합병": ["M&A", "기업인수"],
+    "기업인수": ["M&A", "인수합병"],
+    "재무실사": ["재무자문"],
+    "세무상담": ["세무자문"],
+    "기업공개": ["IPO"],
+    "IPO": ["기업공개"]
+  }
+}

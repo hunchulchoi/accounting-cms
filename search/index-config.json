@@ -1,0 +1,139 @@
+{
+  "settings": {
+    "index": {
+      "number_of_shards": 1,
+      "number_of_replicas": 0
+    },
+    "analysis": {
+      "tokenizer": {
+        "korean_mixed": {
+          "type": "nori_tokenizer",
+          "decompound_mode": "mixed",
+          "user_dictionary_rules": [
+            "회계법인",
+            "회계감사",
+            "법인세",
+            "소득세",
+            "부가가치세",
+            "상속세",
+            "증여세",
+            "가업승계",
+            "세무조정",
+            "세무조사",
+            "감사보고서",
+            "내부회계관리제도",
+            "경영자문",
+            "이전가격",
+            "국제조세",
+            "공인회계사",
+            "세액공제",
+            "특별세액감면",
+            "연구개발비"
+          ]
+        }
+      },
+      "filter": {
+        "nori_pos_filter": {
+          "type": "nori_part_of_speech",
+          "stoptags": [
+            "E",
+            "IC",
+            "J",
+            "MAG",
+            "MAJ",
+            "MM",
+            "SP",
+            "SSC",
+            "SSO",
+            "SC",
+            "SE",
+            "XPN",
+            "XSA",
+            "XSN",
+            "XSV",
+            "UNA",
+            "NA",
+            "VSV"
+          ]
+        },
+        "domain_synonyms": {
+          "type": "synonym_graph",
+          "synonyms": [
+            "세무자문,세무상담",
+            "가업승계,사업승계",
+            "재무자문,재무실사",
+            "기업공개,IPO"
+          ]
+        }
+      },
+      "analyzer": {
+        "korean_content": {
+          "type": "custom",
+          "tokenizer": "korean_mixed",
+          "filter": [
+            "lowercase",
+            "nori_pos_filter",
+            "trim"
+          ]
+        },
+        "korean_search": {
+          "type": "custom",
+          "tokenizer": "korean_mixed",
+          "filter": [
+            "lowercase",
+            "domain_synonyms",
+            "nori_pos_filter",
+            "trim"
+          ]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "doc_type": {
+        "type": "keyword"
+      },
+      "ref_id": {
+        "type": "keyword"
+      },
+      "title": {
+        "type": "text",
+        "analyzer": "korean_content",
+        "search_analyzer": "korean_search",
+        "fields": {
+          "raw": {
+            "type": "keyword"
+          }
+        }
+      },
+      "body": {
+        "type": "text",
+        "analyzer": "korean_content",
+        "search_analyzer": "korean_search"
+      },
+      "excerpt": {
+        "type": "text",
+        "analyzer": "korean_content",
+        "search_analyzer": "korean_search"
+      },
+      "category": {
+        "type": "keyword"
+      },
+      "specialties": {
+        "type": "text",
+        "analyzer": "korean_content",
+        "search_analyzer": "korean_search"
+      },
+      "url": {
+        "type": "keyword"
+      },
+      "published_at": {
+        "type": "date"
+      },
+      "updated_at": {
+        "type": "date"
+      }
+    }
+  }
+}
