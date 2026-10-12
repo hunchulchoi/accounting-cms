@@ -1,0 +1,12 @@
+services:
+  cms:
+    build: ./cms
+    restart: unless-stopped
+    ports:
+      - "1337:1337"
+    env_file:
+      - .env
+      - cms/.env
+    environment:
+      HOST: 0.0.0.0
+      PORT: "1337"

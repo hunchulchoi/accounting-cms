@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+.env
+.env.*
+.tmp
+.cache
+.git
+Dockerfile
+.dockerignore
+docker-compose*.yml
+*.md
