@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import seedPublicPermissions from './bootstrap/public-permissions';
+import seedRevalidateWebhook from './bootstrap/revalidate-webhook';
 
 export default {
   /**
@@ -19,5 +20,6 @@ export default {
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await seedPublicPermissions(strapi);
+    await seedRevalidateWebhook(strapi);
   },
 };
