@@ -48,6 +48,7 @@ test('popup collection has required fields', () => {
   const a = attrs('popup');
   assert.equal(a.title.type, 'string');
   assert.equal(a.image.type, 'media');
+  assert.notEqual(a.image.required, true, 'banner-type popups may omit image');
   assert.equal(a.linkUrl.type, 'string');
   assert.equal(a.startAt.type, 'datetime');
   assert.equal(a.endAt.type, 'datetime');

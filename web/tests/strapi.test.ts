@@ -114,3 +114,78 @@ test('fetchHistories maps timeline entries', async (t) => {
   assert.equal(h.month, 3);
   assert.equal(h.isMajor, true);
 });
+
+test('fetchInsights sends category filter + pagination params', async (t) => {
+  const { fetchInsights } = await import('../src/lib/strapi.ts');
+  let calledUrl = '';
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (input: RequestInfo | URL) => {
+    calledUrl = decodeURIComponent(String(input));
+    return new Response(JSON.stringify(fixture), { status: 200 });
+  };
+  t.after(() => (globalThis.fetch = orig));
+
+  const { items, total } = await fetchInsights({ category: 'tax', page: 2 });
+  assert.ok(calledUrl.includes('filters[category][$eq]=tax'), `got ${calledUrl}`);
+  assert.ok(calledUrl.includes('pagination[page]=2'));
+  assert.equal(items.length, 1);
+  assert.equal(total, 1);
+});
+
+test('fetchInsight queries by slug and returns full entry', async (t) => {
+  const { fetchInsight } = await import('../src/lib/strapi.ts');
+  let calledUrl = '';
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (input: RequestInfo | URL) => {
+    calledUrl = decodeURIComponent(String(input));
+    return new Response(
+      JSON.stringify({ data: [{ ...fixture.data[0], content: '<p>본문</p>' }] }),
+      { status: 200 }
+    );
+  };
+  t.after(() => (globalThis.fetch = orig));
+
+  const item = await fetchInsight('tax-reform-2026');
+  assert.ok(calledUrl.includes('filters[slug][$eq]=tax-reform-2026'));
+  assert.equal(item?.content, '<p>본문</p>');
+  assert.equal(item?.authorName, '홍길동');
+});
+
+test('fetchInsight returns null when slug missing', async (t) => {
+  const { fetchInsight } = await import('../src/lib/strapi.ts');
+  const orig = globalThis.fetch;
+  globalThis.fetch = async () =>
+    new Response(JSON.stringify({ data: [] }), { status: 200 });
+  t.after(() => (globalThis.fetch = orig));
+  assert.equal(await fetchInsight('nope'), null);
+});
+
+test('fetchActivePopups requests isActive + schedule window filters', async (t) => {
+  const { fetchActivePopups } = await import('../src/lib/strapi.ts');
+  let calledUrl = '';
+  const orig = globalThis.fetch;
+  globalThis.fetch = async (input: RequestInfo | URL) => {
+    calledUrl = decodeURIComponent(String(input));
+    return new Response(
+      JSON.stringify({
+        data: [
+          {
+            id: 5, documentId: 'p1', title: '세법 개정 세미나',
+            linkUrl: '/insights/seminar', startAt: '2026-10-01T00:00:00Z',
+            endAt: '2026-10-31T23:59:59Z', isActive: true, displayType: 'banner',
+            image: { url: 'http://minio.example/b.png' },
+          },
+        ],
+      }),
+      { status: 200 }
+    );
+  };
+  t.after(() => (globalThis.fetch = orig));
+
+  const popups = await fetchActivePopups();
+  assert.ok(calledUrl.includes('filters[isActive][$eq]=true'));
+  assert.ok(calledUrl.includes('$lte'));
+  assert.ok(calledUrl.includes('$gte'));
+  assert.equal(popups[0].displayType, 'banner');
+  assert.equal(popups[0].imageUrl, 'http://minio.example/b.png');
+});
