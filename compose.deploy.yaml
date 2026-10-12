@@ -1,0 +1,96 @@
+# accounting — Portainer 스택 배포용 compose (devfor.link 공용 인프라)
+# web: accounting.devfor.link / cms: accounting-cms.devfor.link
+
+x-strapi-env: &strapi-env
+  HOST: "0.0.0.0"
+  PORT: "1337"
+  NODE_ENV: production
+  DATABASE_CLIENT: postgres
+  DATABASE_HOST: postgres
+  DATABASE_PORT: "5432"
+  DATABASE_NAME: ${DATABASE_NAME}
+  DATABASE_USERNAME: ${DATABASE_USERNAME}
+  DATABASE_PASSWORD: ${DATABASE_PASSWORD}
+  APP_KEYS: ${APP_KEYS}
+  API_TOKEN_SALT: ${API_TOKEN_SALT}
+  ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET}
+  JWT_SECRET: ${JWT_SECRET}
+  TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT}
+  ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+  AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+  AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+  AWS_REGION: ${AWS_REGION}
+  AWS_BUCKET: ${AWS_BUCKET}
+  AWS_ENDPOINT: http://minio:9000
+  S3_PUBLIC_BASE_URL: http://stage.devfor.link:9000/${AWS_BUCKET}
+  S3_ROOT_PATH: cms
+  REVALIDATE_URL: https://accounting.devfor.link/api/revalidate
+  REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+
+services:
+  cms:
+    build: { context: ./cms, dockerfile: Dockerfile }
+    restart: "no"
+    init: true
+    networks:
+      traefik: { aliases: ["accounting-cms"] }
+      postgres: {}
+      minio: {}
+    environment: *strapi-env
+    labels:
+      sablier.enable: "true"
+      sablier.group: accounting
+      traefik.enable: "true"
+      traefik.docker.allownonrunning: "true"
+      traefik.docker.network: traefik_default
+      traefik.http.routers.accounting-cms.rule: Host(`accounting-cms.devfor.link`)
+      traefik.http.routers.accounting-cms.entrypoints: web,websecure
+      traefik.http.routers.accounting-cms.tls: "true"
+      traefik.http.routers.accounting-cms.tls.certresolver: letsencrypt
+      traefik.http.routers.accounting-cms.service: accounting-cms
+      traefik.http.routers.accounting-cms.middlewares: crowdsec-bouncer@file,global-ratelimit@file,sablier-accounting-cms@file
+      traefik.http.services.accounting-cms.loadbalancer.server.port: "1337"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:1337/api/insights"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_STRAPI_URL: https://accounting-cms.devfor.link
+        NEXT_PUBLIC_SITE_URL: https://accounting.devfor.link
+    restart: "no"
+    init: true
+    networks:
+      traefik: { aliases: ["accounting-web"] }
+    environment:
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+    labels:
+      sablier.enable: "true"
+      sablier.group: accounting
+      traefik.enable: "true"
+      traefik.docker.allownonrunning: "true"
+      traefik.docker.network: traefik_default
+      traefik.http.routers.accounting.rule: Host(`accounting.devfor.link`)
+      traefik.http.routers.accounting.entrypoints: web,websecure
+      traefik.http.routers.accounting.tls: "true"
+      traefik.http.routers.accounting.tls.certresolver: letsencrypt
+      traefik.http.routers.accounting.service: accounting
+      traefik.http.routers.accounting.middlewares: crowdsec-bouncer@file,global-ratelimit@file,sablier-accounting@file
+      traefik.http.services.accounting.loadbalancer.server.port: "3000"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+networks:
+  traefik: { external: true, name: traefik_default }
+  postgres: { external: true, name: postgres_default }
+  minio: { external: true, name: minio_default }

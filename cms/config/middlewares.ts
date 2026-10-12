@@ -10,8 +10,8 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Middlewar
         useDefaults: true,
         directives: {
           'connect-src': ["'self'", 'https:'],
-          'img-src': ["'self'", 'data:', 'blob:', env('AWS_ENDPOINT')],
-          'media-src': ["'self'", 'data:', 'blob:', env('AWS_ENDPOINT')],
+          'img-src': ["'self'", 'data:', 'blob:', env('AWS_ENDPOINT'), env('S3_PUBLIC_BASE_URL')].filter(Boolean),
+          'media-src': ["'self'", 'data:', 'blob:', env('AWS_ENDPOINT'), env('S3_PUBLIC_BASE_URL')].filter(Boolean),
           upgradeInsecureRequests: null,
         },
       },

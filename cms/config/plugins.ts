@@ -36,7 +36,7 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
     config: {
       provider: 'aws-s3',
       providerOptions: {
-        baseUrl: `${env('AWS_ENDPOINT')}/${env('AWS_BUCKET')}`,
+        baseUrl: env('S3_PUBLIC_BASE_URL', `${env('AWS_ENDPOINT')}/${env('AWS_BUCKET')}`),
         rootPath: env('S3_ROOT_PATH', 'cms'),
         s3Options: {
           credentials: {
