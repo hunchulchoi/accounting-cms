@@ -26,6 +26,8 @@ x-strapi-env: &strapi-env
   S3_ROOT_PATH: cms
   REVALIDATE_URL: https://accounting.devfor.link/api/revalidate
   REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+  OPENSEARCH_URL: ${OPENSEARCH_URL}
+  OPENSEARCH_INDEX: ${OPENSEARCH_INDEX}
 
 services:
   cms:
@@ -70,6 +72,8 @@ services:
       traefik: { aliases: ["accounting-web"] }
     environment:
       REVALIDATE_SECRET: ${REVALIDATE_SECRET}
+  OPENSEARCH_URL: ${OPENSEARCH_URL}
+  OPENSEARCH_INDEX: ${OPENSEARCH_INDEX}
     labels:
       sablier.enable: "true"
       sablier.group: accounting
