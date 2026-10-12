@@ -83,8 +83,9 @@ cd cms && node --test tests/*.test.js && npx tsc
 - **업로드**: MinIO는 `PutObjectAcl` 미지원 → provider `ACL: undefined` 유지.
 - **시드 데이터**: 데모용으로 인사이트 1·구성원 2·연혁 3·팝업 1건 등록됨 —
   운영 전 삭제 또는 교체.
-- **관리자**: 첫 `/admin` 접속자가 관리자 등록. 운영 이전에 실제 관리자 계정
-  생성 후 추가 관리자 발급은 Settings → Administration Panel.
+- **관리자**: 데모 계정 `demo@firm.kr` (한국어 UI 설정됨, super admin).
+  운영 이전에 비밀번호 변경 또는 실제 관리자 계정으로 교체 필요. 추가
+  관리자 발급은 Settings → Administration Panel.
 
 ## 7. 잔여 이슈
 
