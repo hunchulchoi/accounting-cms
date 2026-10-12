@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "popups",
+  "info": {
+    "singularName": "popup",
+    "pluralName": "popups",
+    "displayName": "팝업/공지",
+    "description": "메인 팝업 및 상단 띠배너 공지"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"], "required": true },
+    "linkUrl": { "type": "string" },
+    "startAt": { "type": "datetime", "required": true },
+    "endAt": { "type": "datetime", "required": true },
+    "isActive": { "type": "boolean", "default": true },
+    "displayType": {
+      "type": "enumeration",
+      "enum": ["modal", "banner"],
+      "required": true,
+      "default": "modal"
+    }
+  }
+}

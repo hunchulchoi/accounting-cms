@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "members",
+  "info": {
+    "singularName": "member",
+    "pluralName": "members",
+    "displayName": "구성원",
+    "description": "대표·파트너·회계사 등 구성원 프로필"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "nameEn": { "type": "string" },
+    "role": {
+      "type": "enumeration",
+      "enum": ["representative", "partner", "accountant", "consultant"],
+      "required": true
+    },
+    "department": { "type": "string" },
+    "photo": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "email": { "type": "email" },
+    "bio": { "type": "richtext" },
+    "specialties": {
+      "type": "component",
+      "repeatable": true,
+      "component": "member.expertise"
+    },
+    "sortOrder": { "type": "integer", "default": 0 },
+    "insights": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::insight.insight",
+      "mappedBy": "author"
+    }
+  }
+}

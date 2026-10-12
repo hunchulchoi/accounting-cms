@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "insights",
+  "info": {
+    "singularName": "insight",
+    "pluralName": "insights",
+    "displayName": "인사이트",
+    "description": "세무·회계·자문 칼럼 및 리포트"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "category": {
+      "type": "enumeration",
+      "enum": ["audit", "tax", "fas", "venture", "notice"],
+      "required": true
+    },
+    "thumbnail": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "excerpt": { "type": "text" },
+    "content": { "type": "richtext" },
+    "author": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::member.member",
+      "inversedBy": "insights"
+    }
+  }
+}

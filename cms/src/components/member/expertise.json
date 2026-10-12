@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_member_expertises",
+  "info": {
+    "displayName": "전문분야",
+    "description": "구성원 전문 분야 태그 (필터링용 도메인 + 자유 라벨)",
+    "icon": "tag"
+  },
+  "options": {},
+  "attributes": {
+    "domain": {
+      "type": "enumeration",
+      "enum": ["audit", "tax", "fas", "venture", "general"],
+      "required": true
+    },
+    "label": { "type": "string" }
+  }
+}
