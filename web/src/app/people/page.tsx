@@ -3,7 +3,10 @@ import { cacheLife, cacheTag } from 'next/cache';
 import { fetchMembers } from '@/lib/strapi';
 import { PeopleGrid } from '@/components/people/PeopleGrid';
 
-export const metadata: Metadata = { title: '구성원 소개' };
+export const metadata: Metadata = {
+  title: '구성원 소개',
+  alternates: { canonical: '/people' },
+};
 
 export default async function PeoplePage() {
   'use cache';

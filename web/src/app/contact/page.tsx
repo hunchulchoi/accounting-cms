@@ -4,7 +4,10 @@ import { ContactForm } from '@/components/contact/ContactForm';
 import { companyInfo } from '@/lib/nav';
 import { DOMAIN_LABELS } from '@/lib/domains';
 
-export const metadata: Metadata = { title: '상담 문의' };
+export const metadata: Metadata = {
+  title: '상담 문의',
+  alternates: { canonical: '/contact' },
+};
 
 async function ContactFormLoader({
   searchParams,

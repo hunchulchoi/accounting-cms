@@ -14,7 +14,13 @@ export async function generateMetadata({
 }: PageProps<'/services/[slug]'>): Promise<Metadata> {
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
-  return service ? { title: service.title } : {};
+  return service
+    ? {
+        title: service.title,
+        description: service.summary,
+        alternates: { canonical: `/services/${slug}` },
+      }
+    : {};
 }
 
 export default async function ServiceDetailPage({

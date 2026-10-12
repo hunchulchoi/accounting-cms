@@ -3,7 +3,10 @@ import { HistoryTimeline } from '@/components/about/HistoryTimeline';
 import { ABOUT } from '@/lib/content';
 import { companyInfo } from '@/lib/nav';
 
-export const metadata: Metadata = { title: '법인 소개' };
+export const metadata: Metadata = {
+  title: '법인 소개',
+  alternates: { canonical: '/about' },
+};
 
 export default function AboutPage() {
   return (

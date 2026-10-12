@@ -4,12 +4,23 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { ActivePopups } from '@/components/popup/ActivePopups';
 import './globals.css';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: '회계법인',
     template: '%s | 회계법인',
   },
   description: '회계감사, 세무자문, 재무자문 전문 회계법인',
+  alternates: { canonical: '/' },
+  openGraph: {
+    siteName: '회계법인',
+    locale: 'ko_KR',
+    type: 'website',
+    title: '회계법인 — 지평선 너머의 확신',
+    description: '회계감사, 세무자문, 재무자문 전문 회계법인',
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -23,6 +34,18 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         />
       </head>
       <body className="flex min-h-full flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'ProfessionalService',
+              name: '회계법인',
+              url: siteUrl,
+              description: '회계감사, 세무자문, 재무자문 전문 회계법인',
+            }),
+          }}
+        />
         <SiteHeader />
         <ActivePopups />
         <main className="flex-1">{children}</main>

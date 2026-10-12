@@ -3,7 +3,10 @@ import Link from 'next/link';
 import { SERVICES } from '@/lib/content';
 import { DOMAIN_BADGE_CLASS, DOMAIN_LABELS } from '@/lib/domains';
 
-export const metadata: Metadata = { title: '업무 영역' };
+export const metadata: Metadata = {
+  title: '업무 영역',
+  alternates: { canonical: '/services' },
+};
 
 export default function ServicesPage() {
   return (

@@ -9,6 +9,7 @@ import { DOMAIN_LABELS } from '@/lib/domains';
 export const metadata: Metadata = {
   title: '인사이트',
   description: '세무·회계·자문 전문가의 최신 칼럼과 리포트',
+  alternates: { canonical: '/insights' },
 };
 
 const CATEGORIES = [
