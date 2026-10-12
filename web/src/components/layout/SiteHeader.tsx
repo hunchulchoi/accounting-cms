@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { gnbItems, ctaItem } from '@/lib/nav';
+import { SearchBox } from '@/components/search/SearchBox';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -25,6 +26,7 @@ export function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <SearchBox />
           <Link
             href={ctaItem.href}
             className="inline-flex h-11 items-center rounded-[10px] bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
@@ -85,6 +87,15 @@ export function SiteHeader() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href="/search"
+                onClick={() => setOpen(false)}
+                className="block py-3.5 text-base font-medium text-ink-inverse/90"
+              >
+                통합 검색
+              </Link>
+            </li>
             <li className="pb-2 pt-3">
               <Link
                 href={ctaItem.href}

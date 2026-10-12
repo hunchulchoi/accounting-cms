@@ -30,7 +30,7 @@ test('synonym filter uses only single-token-safe rules', () => {
   assert.equal(s.type, 'synonym_graph');
   assert.ok(s.synonyms.length > 0);
   // multi-token domain pairs live in query-synonyms.json (index build rejects them)
-  const qs = JSON.parse(readFileSync(new URL('../../search/query-synonyms.json', import.meta.url)));
+  const qs = JSON.parse(readFileSync(new URL('../src/lib/query-synonyms.json', import.meta.url)));
   assert.ok(qs.rules['내부통제'].includes('내부회계관리제도'));
   assert.ok(qs.rules['회계사무소'].includes('회계법인'));
 });
