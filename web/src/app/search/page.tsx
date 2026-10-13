@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { searchDocs, type SearchHit } from '@/lib/search';
+import { PageIntro } from '@/components/ui/PageIntro';
 
 export const metadata: Metadata = {
   title: '통합 검색',
@@ -96,8 +97,8 @@ export default function SearchPage({
   searchParams,
 }: PageProps<'/search'>) {
   return (
-    <div className="mx-auto max-w-[840px] px-5 py-14 sm:px-8">
-      <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink-primary">통합 검색</h1>
+    <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <PageIntro title="통합 검색" />
       <Suspense
         fallback={
           <div className="mt-8 space-y-4">

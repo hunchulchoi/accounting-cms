@@ -28,7 +28,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-ink-inverse/90 transition-colors hover:text-ink-inverse"
+              className="text-sm font-medium text-ink-inverse/90 transition-colors duration-200 hover:text-ink-inverse"
             >
               {item.label}
             </Link>
@@ -36,7 +36,7 @@ export function SiteHeader() {
           <SearchBox />
           <Link
             href={ctaItem.href}
-            className="inline-flex h-11 items-center rounded-[10px] bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+            className="btn-cta bg-accent text-sm font-semibold text-white hover:bg-accent-hover"
           >
             {ctaItem.label}
           </Link>
@@ -107,7 +107,7 @@ export function SiteHeader() {
               <Link
                 href={ctaItem.href}
                 onClick={() => setOpen(false)}
-                className="flex h-12 items-center justify-center rounded-[10px] bg-accent text-base font-semibold text-white"
+                className="btn-cta flex h-12 items-center justify-center bg-accent text-base font-semibold text-white hover:bg-accent-hover"
               >
                 {ctaItem.label}
               </Link>

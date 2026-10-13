@@ -54,7 +54,7 @@ export function PeopleGrid({ members }: { members: MemberSummary[] }) {
               <button
                 type="button"
                 onClick={() => setSelected(m)}
-                className="group flex h-full w-full flex-col rounded-2xl border border-border-sub bg-surface text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-main hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)]"
+                className="group flex h-full w-full flex-col rounded-2xl border border-border-sub bg-surface text-left shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-border-main hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)]"
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-2xl bg-surface-alt">
                   {m.photoUrl ? (

@@ -13,6 +13,7 @@ const servicesPage = readFileSync(new URL('../src/app/services/page.tsx', import
 const peoplePage = readFileSync(new URL('../src/app/people/page.tsx', import.meta.url), 'utf8');
 const insightsPage = readFileSync(new URL('../src/app/insights/page.tsx', import.meta.url), 'utf8');
 const contactPage = readFileSync(new URL('../src/app/contact/page.tsx', import.meta.url), 'utf8');
+const searchPage = readFileSync(new URL('../src/app/search/page.tsx', import.meta.url), 'utf8');
 
 test('landing sections have streamlined and balanced vertical padding', () => {
   // Hero: section padding py-16 sm:py-24 lg:py-28
@@ -28,17 +29,11 @@ test('landing sections have streamlined and balanced vertical padding', () => {
 });
 
 test('sub-pages have consistent, refined container padding', () => {
-  const paddingRegex = /px-5\s+py-10\s+sm:px-8\s+sm:py-12\s+lg:px-10\s+lg:py-14/;
-  const aboutPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
-  assert.match(aboutPage, aboutPaddingRegex);
-  assert.match(peoplePage, paddingRegex);
-  assert.match(contactPage, aboutPaddingRegex);
-
-  const servicesPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
-  assert.match(servicesPage, servicesPaddingRegex);
-});
-
-test('insights index uses about or services vertical padding rhythm', () => {
-  const insightsPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
-  assert.match(insightsPage, insightsPaddingRegex);
+  const subPagePaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
+  assert.match(aboutPage, subPagePaddingRegex);
+  assert.match(peoplePage, subPagePaddingRegex);
+  assert.match(contactPage, subPagePaddingRegex);
+  assert.match(servicesPage, subPagePaddingRegex);
+  assert.match(insightsPage, subPagePaddingRegex);
+  assert.match(searchPage, subPagePaddingRegex);
 });
