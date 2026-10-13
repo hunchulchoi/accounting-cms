@@ -44,6 +44,8 @@ test('registration replaces only the homepage and adds RBAC protected content sh
   assert.deepEqual(app.config.locales, ['ko']);
   assert.equal(app.config.tutorials, false);
   assert.equal(app.config.notifications.releases, false);
+  assert.equal(app.config.translations.en['global.home'], '운영 홈');
+  assert.equal(app.config.translations.en['global.settings'], '설정');
 });
 
 function home(allowedActions, isLoading = false, error) {

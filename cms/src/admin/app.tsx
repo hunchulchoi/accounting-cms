@@ -8,8 +8,8 @@ const icons = { Feather, User, Clock, Bell };
 const translations = {
   'app.components.LeftMenu.navbrand.title': 'Horizon CMS',
   'app.components.LeftMenu.navbrand.workplace': '콘텐츠 운영',
-  'app.components.LeftMenuLinkContainer.home': '운영 홈',
-  'app.components.LeftMenuLinkContainer.settings': '설정',
+  'global.home': '운영 홈',
+  'global.settings': '설정',
   'global.content-manager': '콘텐츠 관리',
   'content-manager.plugin.name': '콘텐츠 관리',
   'upload.plugin.name': '미디어',
