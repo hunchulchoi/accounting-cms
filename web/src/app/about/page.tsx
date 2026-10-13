@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import { HistoryTimeline } from '@/components/about/HistoryTimeline';
 import { ABOUT } from '@/lib/content';
 import { companyInfo } from '@/lib/nav';
@@ -20,14 +21,26 @@ export default function AboutPage() {
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">
           {ABOUT.greeting.title}
         </h2>
-        <blockquote className="mt-4 rounded-2xl border border-border-sub bg-surface p-6">
-          <p className="text-base leading-[1.65] text-ink-secondary">
-            {ABOUT.greeting.body}
-          </p>
-          <footer className="mt-4 text-sm font-medium text-ink-muted">
-            — {ABOUT.greeting.author}
-          </footer>
-        </blockquote>
+        <div className="mt-4 grid gap-6 rounded-2xl border border-border-sub bg-surface p-6 sm:grid-cols-[220px_1fr] sm:items-center sm:p-8">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-surface-alt">
+            <Image
+              src="/images/ceo-greeting.webp"
+              alt="대표이사 인사말 프로필"
+              fill
+              sizes="(min-width: 640px) 220px, 100vw"
+              className="object-cover"
+              priority
+            />
+          </div>
+          <blockquote className="flex flex-col justify-between">
+            <p className="text-base leading-[1.7] text-ink-secondary">
+              {ABOUT.greeting.body}
+            </p>
+            <footer className="mt-6 text-sm font-semibold text-ink-primary">
+              — {ABOUT.greeting.author}
+            </footer>
+          </blockquote>
+        </div>
       </section>
 
       {/* 미션 & 핵심 가치 */}

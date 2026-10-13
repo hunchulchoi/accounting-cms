@@ -96,6 +96,7 @@ export const ABOUT = {
     title: '대표 인사말',
     body: '숫자는 기업의 언어입니다. 저희는 그 언어를 정확히 해석해, 의사결정의 확신으로 바꿔드립니다. 회계감사·세무·자문 각 분야 최고의 전문가들이 고객의 지평선 너머까지 함께합니다.',
     author: '대표이사',
+    photoUrl: '/images/ceo-greeting.webp',
   },
   mission: '기업의 재무 건전성을 지키는 정직한 전문가 그룹',
   values: [
@@ -104,3 +105,71 @@ export const ABOUT = {
     { title: '전문성', description: '분야별 전문가가 직접 책임지고 수행합니다.' },
   ],
 };
+
+export const DEMO_MEMBERS = [
+  {
+    id: 1,
+    documentId: 'demo-member-1',
+    name: '김태현',
+    nameEn: 'Taehyun Kim',
+    role: 'managing_partner',
+    department: '감사 및 기업자문 총괄',
+    email: 'th.kim@horizontrust.co.kr',
+    bio: '<p>삼일회계법인 파트너 출신으로 20년 이상의 회계감사 및 내부회계관리제도 구축 경력을 보유하고 있습니다. 유수의 상장사 및 금융기관의 감사를 주도했습니다.</p>',
+    sortOrder: 1,
+    photoUrl: '/images/member-1.webp',
+    specialties: [
+      { domain: 'audit', label: '법정감사' },
+      { domain: 'fas', label: '내부회계' },
+    ],
+  },
+  {
+    id: 2,
+    documentId: 'demo-member-2',
+    name: '이수진',
+    nameEn: 'Sujin Lee',
+    role: 'tax_partner',
+    department: '세무자문본부',
+    email: 'sj.lee@horizontrust.co.kr',
+    bio: '<p>서울지방국세청 조사국 출신 세무전문가로 법인세 세무조사 대응 및 조세불복 분야의 독보적 실적을 가지고 있습니다.</p>',
+    sortOrder: 2,
+    photoUrl: '/images/member-2.webp',
+    specialties: [
+      { domain: 'tax', label: '세무조사' },
+      { domain: 'tax', label: '조세불복' },
+    ],
+  },
+  {
+    id: 3,
+    documentId: 'demo-member-3',
+    name: '박준혁',
+    nameEn: 'Junhyuk Park',
+    role: 'cpa',
+    department: 'M&A 및 가치평가본부',
+    email: 'jh.park@horizontrust.co.kr',
+    bio: '<p>삼정KPMG FAS 출신으로 다수의 크로스보더 M&A 재무실사(FDD)와 비상장주식 가치평가 업무를 성공적으로 완수했습니다.</p>',
+    sortOrder: 3,
+    photoUrl: '/images/member-3.webp',
+    specialties: [
+      { domain: 'fas', label: '재무실사' },
+      { domain: 'venture', label: '기업가치평가' },
+    ],
+  },
+  {
+    id: 4,
+    documentId: 'demo-member-4',
+    name: '최은지',
+    nameEn: 'Eunji Choi',
+    role: 'cpa',
+    department: '스타트업 혁신성장팀',
+    email: 'ej.choi@horizontrust.co.kr',
+    bio: '<p>초기 스타트업부터 시리즈 C 단계 기업들의 벤처인증, 스톡옵션 설계 및 지배구조 개편 자문을 전담하고 있습니다.</p>',
+    sortOrder: 4,
+    photoUrl: '/images/member-4.webp',
+    specialties: [
+      { domain: 'venture', label: '벤처인증' },
+      { domain: 'tax', label: '스톡옵션' },
+    ],
+  },
+];
+
