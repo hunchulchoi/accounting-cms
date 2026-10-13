@@ -11,8 +11,12 @@ test('homepage proof points reveal on scroll and respect reduced motion', () => 
   assert.match(statsBand, /prefers-reduced-motion:\s*reduce/);
   assert.match(globalStyles, /translateY\(1rem\)/);
   assert.match(globalStyles, /prefers-reduced-motion:\s*reduce/);
-  assert.match(statsBand, /20\+/);
-  assert.match(statsBand, /1,200\+/);
-  assert.match(statsBand, /98%/);
+  assert.match(statsBand, /18/);
+  assert.match(statsBand, /1,147\+/);
+  assert.match(statsBand, /4\.87\/5\.0/);
   assert.match(statsBand, /Big4/);
+  assert.doesNotMatch(statsBand, /20\+/);
+  assert.doesNotMatch(statsBand, /98%/);
+  assert.match(statsBand, /text-left|items-start/);
+  assert.match(statsBand, /tabular-nums|tnum/);
 });
