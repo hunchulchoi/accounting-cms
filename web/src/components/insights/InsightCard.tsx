@@ -6,22 +6,38 @@ import { DOMAIN_BADGE_CLASS, DOMAIN_LABELS } from '@/lib/domains';
 export const formatDate = (iso: string | null): string =>
   iso ? iso.slice(0, 10).replaceAll('-', '.') : '';
 
-export function InsightCard({ post }: { post: InsightSummary }) {
+export function InsightCard({
+  post,
+  featured = false,
+}: {
+  post: InsightSummary;
+  featured?: boolean;
+}) {
   const badgeClass = DOMAIN_BADGE_CLASS[post.category] ?? DOMAIN_BADGE_CLASS.general;
   const badgeLabel = DOMAIN_LABELS[post.category] ?? post.category;
 
   return (
     <Link
       href={`/insights/${post.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border-sub bg-surface shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-main hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)]"
+      className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-border-sub bg-surface shadow-[0_1px_3px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-border-main hover:shadow-[0_10px_25px_-5px_rgba(15,23,42,0.08)] ${
+        featured ? 'lg:flex-row' : ''
+      }`}
     >
-      <div className="relative aspect-video w-full bg-surface-alt">
+      <div
+        className={`relative aspect-video w-full bg-surface-alt ${
+          featured ? 'lg:aspect-auto lg:min-h-[280px] lg:w-1/2 lg:shrink-0' : ''
+        }`}
+      >
         {post.thumbnailUrl ? (
           <Image
             src={post.thumbnailUrl}
             alt=""
             fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            sizes={
+              featured
+                ? '(min-width: 1024px) 66vw, 100vw'
+                : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
+            }
             className="object-cover"
           />
         ) : (
@@ -34,13 +50,21 @@ export function InsightCard({ post }: { post: InsightSummary }) {
           </div>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-5">
+      <div
+        className={`flex flex-1 flex-col p-5 ${
+          featured ? 'lg:justify-center lg:p-8' : ''
+        }`}
+      >
         <span
           className={`inline-flex w-fit items-center rounded-md border px-2 py-0.5 text-xs font-medium ${badgeClass}`}
         >
           {badgeLabel}
         </span>
-        <h3 className="mt-3 line-clamp-2 text-base font-semibold leading-snug text-ink-primary">
+        <h3
+          className={`mt-3 line-clamp-2 font-semibold leading-snug text-ink-primary ${
+            featured ? 'text-lg lg:text-2xl' : 'text-base'
+          }`}
+        >
           {post.title}
         </h3>
         {post.excerpt && (

@@ -32,14 +32,14 @@ export default async function ServiceDetailPage({
 
   return (
     <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
-      <header className="space-y-4">
+      <div className="space-y-4">
         <span
           className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${DOMAIN_BADGE_CLASS[service.slug]}`}
         >
           {DOMAIN_LABELS[service.slug]}
         </span>
         <PageIntro title={service.title} lead={service.description} compact />
-      </header>
+      </div>
 
       <section className="mt-12">
         <h2 className="text-xl font-semibold text-ink-primary">제공 서비스</h2>

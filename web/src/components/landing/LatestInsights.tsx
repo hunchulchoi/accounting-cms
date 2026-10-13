@@ -35,13 +35,13 @@ export async function LatestInsights() {
       {insights.length === 1 ? (
         <ul className="mt-10">
           <li>
-            <InsightCard post={featured} />
+            <InsightCard post={featured} featured />
           </li>
         </ul>
       ) : (
         <ul className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
           <li>
-            <InsightCard post={featured} />
+            <InsightCard post={featured} featured />
           </li>
           <li className="flex flex-col gap-5">
             {rest.map((post) => (

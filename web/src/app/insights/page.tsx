@@ -38,6 +38,7 @@ async function InsightsList({
   const category = typeof sp.category === 'string' ? sp.category : 'all';
   const page = Math.max(1, Number(sp.page) || 1);
   const { items, total, pageCount } = await getInsights(category, page);
+  const rest = page === 1 ? items.slice(1) : items;
 
   return (
     <>
@@ -64,12 +65,18 @@ async function InsightsList({
         </p>
       ) : (
         <>
-          <div className="mt-8">
-            <InsightCard post={items[0]} />
-          </div>
-          {items.length > 1 && (
-            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {items.slice(1).map((post) => (
+          {page === 1 && (
+            <ul className="mt-8">
+              <li>
+                <InsightCard post={items[0]} featured />
+              </li>
+            </ul>
+          )}
+          {rest.length > 0 && (
+            <ul
+              className={`grid gap-6 sm:grid-cols-2 lg:grid-cols-3 ${page === 1 ? 'mt-6' : 'mt-8'}`}
+            >
+              {rest.map((post) => (
                 <li key={post.documentId}>
                   <InsightCard post={post} />
                 </li>

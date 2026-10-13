@@ -48,7 +48,7 @@ export default function AboutPage() {
           미션 & 핵심 가치
         </h2>
         <p className="mt-4 text-lg font-medium text-accent">{ABOUT.mission}</p>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {ABOUT.values.map((v, index) => (
             <li
               key={v.title}

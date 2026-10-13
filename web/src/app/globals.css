@@ -64,20 +64,23 @@ body {
   }
 }
 
-.btn-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 1.75rem;
-  border-radius: 10px;
-  font-weight: 600;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
-}
-.btn-cta:hover { transform: scale(1.02); }
-.btn-cta:active { transform: scale(0.98); }
+@layer components {
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 1.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
+  }
+  .btn-cta:hover { transform: scale(1.02); }
+  .btn-cta:active { transform: scale(0.98); }
+  .btn-cta:disabled { transform: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  .btn-cta:hover,
-  .btn-cta:active { transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-cta:hover,
+    .btn-cta:active { transform: none; }
+  }
 }

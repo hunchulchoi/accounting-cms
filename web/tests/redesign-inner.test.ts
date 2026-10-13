@@ -24,7 +24,10 @@ const siteHeader = readFileSync(
 test('about uses PageIntro and asymmetric values emphasis', () => {
   assert.match(aboutPage, /PageIntro/);
   assert.match(aboutPage, /text-xl|text-2xl/);
-  assert.match(aboutPage, /col-span|border-l-4|border-gold|sm:col-span-2/);
+  assert.match(aboutPage, /sm:grid-cols-2/);
+  assert.doesNotMatch(aboutPage, /sm:grid-cols-3/);
+  assert.match(aboutPage, /border-l-4/);
+  assert.match(aboutPage, /sm:col-span-2/);
 });
 
 test('services index uses zigzag rows and PageIntro', () => {
@@ -36,6 +39,7 @@ test('services index uses zigzag rows and PageIntro', () => {
 
 test('service detail CTA uses btn-cta', () => {
   assert.match(serviceDetailPage, /btn-cta/);
+  assert.doesNotMatch(serviceDetailPage, /<header/);
 });
 
 test('contact uses split form and info columns', () => {
@@ -47,6 +51,9 @@ test('contact uses split form and info columns', () => {
 test('insights index features first item then grid', () => {
   assert.match(insightsPage, /PageIntro/);
   assert.match(insightsPage, /slice\(1\)|featured|items\[0\]/);
+  assert.match(insightsPage, /page === 1/);
+  assert.match(insightsPage, /<InsightCard[^>]*featured/);
+  assert.doesNotMatch(insightsPage, /<div className="mt-8">\s*<InsightCard/);
 });
 
 test('insight detail keeps compact reading width', () => {
@@ -60,4 +67,5 @@ test('people and search use PageIntro', () => {
 
 test('header CTA uses shared btn-cta class', () => {
   assert.match(siteHeader, /btn-cta/);
+  assert.match(siteHeader, /btn-cta[^"]*\bw-full\b/);
 });

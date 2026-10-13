@@ -107,7 +107,7 @@ export function SiteHeader() {
               <Link
                 href={ctaItem.href}
                 onClick={() => setOpen(false)}
-                className="btn-cta flex h-12 items-center justify-center bg-accent text-base font-semibold text-white hover:bg-accent-hover"
+                className="btn-cta flex w-full h-12 items-center justify-center bg-accent text-base font-semibold text-white hover:bg-accent-hover"
               >
                 {ctaItem.label}
               </Link>
