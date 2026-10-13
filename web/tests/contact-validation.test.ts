@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { CONTACT_FIELDS, contactField, isContactPhone, validateContact } from '../src/lib/contact-validation.ts';
+import { CONTACT_FIELDS, CONTACT_PHONE_PATTERN, contactField, isContactPhone, validateContact } from '../src/lib/contact-validation.ts';
 
 test('succession service CTA selects an available contact option; unknown fields fall back', () => {
   assert.equal(contactField('succession'), 'succession');
@@ -12,6 +12,13 @@ test('succession service CTA selects an available contact option; unknown fields
 test('phone accepts common Korean and international numbers, rejects junk or too few digits', () => {
   for (const phone of ['010-1234-5678', '02-123-4567', '+82 10 1234 5678']) assert.equal(isContactPhone(phone), true, phone);
   for (const phone of ['abc', '---------', '++++123456789', '010<script>', '1234']) assert.equal(isContactPhone(phone), false, phone);
+});
+
+test('browser telephone pattern compiles in HTML unicode sets mode and rejects junk', () => {
+  const pattern = new RegExp(`^(?:${CONTACT_PHONE_PATTERN})$`, 'v');
+  assert.equal(pattern.test('abc'), false);
+  assert.equal(pattern.test('0--------'), false);
+  assert.equal(pattern.test('010-1234-5678'), true);
 });
 
 test('server validation rejects invalid field, email, consent and oversized input', () => {

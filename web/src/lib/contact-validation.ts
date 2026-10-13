@@ -6,7 +6,7 @@ export const CONTACT_FIELDS = [
   { value: 'venture', label: '스타트업·벤처' },
   { value: 'succession', label: '가업승계·상속증여' },
 ];
-export const CONTACT_PHONE_PATTERN = String.raw`\+?[0-9][0-9() \-]{7,19}`;
+export const CONTACT_PHONE_PATTERN = String.raw`(?=(?:[^0-9]*[0-9]){9})\+?[0-9][0-9\(\) \-]{7,18}`;
 export function contactField(value: unknown): string {
   return typeof value === 'string' && CONTACT_FIELDS.some(x => x.value === value) ? value : 'general';
 }
