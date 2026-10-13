@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -8,9 +9,7 @@ import { PageIntro } from '@/components/ui/PageIntro';
 import { DOMAIN_LABELS } from '@/lib/domains';
 
 export const metadata: Metadata = {
-  title: '인사이트',
-  description: '세무·회계·자문 전문가의 최신 칼럼과 리포트',
-  alternates: { canonical: '/insights' },
+  ...pageMetadata('인사이트', '회계·세무 전문가의 최신 칼럼과 리포트. 세법 변화, 회계감사 및 기업 자문 실무에 필요한 정보를 분야별로 확인하세요.', '/insights'),
 };
 
 const CATEGORIES = [

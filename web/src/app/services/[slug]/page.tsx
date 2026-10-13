@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -16,11 +17,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const service = SERVICES.find((s) => s.slug === slug);
   if (!service) notFound();
-  return {
-    title: service.title,
-    description: service.summary,
-    alternates: { canonical: `/services/${slug}` },
-  };
+  return pageMetadata(service.title, service.summary, `/services/${slug}`);
 }
 
 export default async function ServiceDetailPage({

@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { HistoryTimeline } from '@/components/about/HistoryTimeline';
@@ -6,8 +7,7 @@ import { ABOUT } from '@/lib/content';
 import { companyInfo } from '@/lib/nav';
 
 export const metadata: Metadata = {
-  title: '법인 소개',
-  alternates: { canonical: '/about' },
+  ...pageMetadata('법인 소개', '회계법인의 미션과 핵심 가치, 대표 인사말과 연혁을 소개합니다. 기업과 함께 성장하는 전문가의 철학과 오시는 길을 확인하세요.', '/about'),
 };
 
 export default function AboutPage() {

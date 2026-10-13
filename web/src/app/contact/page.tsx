@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ContactForm } from '@/components/contact/ContactForm';
@@ -6,8 +7,7 @@ import { companyInfo } from '@/lib/nav';
 import { contactField } from '@/lib/contact-validation';
 
 export const metadata: Metadata = {
-  title: '상담 문의',
-  alternates: { canonical: '/contact' },
+  ...pageMetadata('상담 문의', '회계감사, 세무, 스타트업 및 가업승계 상담을 요청하세요. 문의 분야와 연락처를 남기고 담당 전문가의 안내를 받아보세요.', '/contact'),
 };
 
 async function ContactFormLoader({

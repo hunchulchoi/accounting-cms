@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -27,16 +28,15 @@ export async function generateMetadata({
   const { slug } = await params;
   const post = await getInsight(slug);
   if (!post) notFound();
+  const description = post.excerpt || `${post.title} — 회계·세무 전문가의 실무 칼럼과 리포트입니다.`;
+  const path = `/insights/${slug}`;
+  const base = pageMetadata(post.title, description, path, `${path}/opengraph-image`);
   return {
-    title: post.title,
-    description: post.excerpt ?? undefined,
-    alternates: { canonical: `/insights/${slug}` },
+    ...base,
     openGraph: {
-      title: post.title,
-      description: post.excerpt ?? undefined,
+      ...base.openGraph,
       type: 'article',
       publishedTime: post.publishedAt ?? undefined,
-      images: post.thumbnailUrl ? [post.thumbnailUrl] : undefined,
     },
   };
 }

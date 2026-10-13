@@ -13,11 +13,11 @@ export const metadata: Metadata = {
     template: '%s | 회계법인',
   },
   description: '회계감사, 세무자문, 재무자문 전문 회계법인',
-  alternates: { canonical: '/' },
   openGraph: {
     siteName: '회계법인',
     locale: 'ko_KR',
     type: 'website',
+    images: ['/opengraph-image'],
     title: '회계법인 — 지평선 너머의 확신',
     description: '회계감사, 세무자문, 재무자문 전문 회계법인',
   },

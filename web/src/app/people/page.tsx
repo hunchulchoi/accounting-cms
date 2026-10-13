@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { cacheLife, cacheTag } from 'next/cache';
 import { fetchMembers } from '@/lib/strapi';
@@ -8,8 +9,7 @@ import { sanitizeRichText } from '@/lib/html-safety';
 import { Suspense } from 'react';
 
 export const metadata: Metadata = {
-  title: '구성원 소개',
-  alternates: { canonical: '/people' },
+  ...pageMetadata('구성원 소개', '기업의 회계·세무 과제를 함께 풀어갈 전문가를 소개합니다. 구성원별 전문 분야와 경력을 확인하고 필요한 자문을 연결하세요.', '/people'),
 };
 
 export default async function PeoplePage() {

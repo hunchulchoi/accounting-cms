@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Suspense } from 'react';
@@ -6,7 +7,7 @@ import { PageIntro } from '@/components/ui/PageIntro';
 import { sanitizeHighlight } from '@/lib/html-safety';
 
 export const metadata: Metadata = {
-  title: '통합 검색',
+  ...pageMetadata('통합 검색', '회계법인의 인사이트, 구성원과 업무 영역을 한곳에서 검색하세요. 필요한 회계·세무 정보와 전문가를 찾아보세요.', '/search'),
   robots: { index: false },
 };
 

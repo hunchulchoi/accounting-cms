@@ -1,3 +1,4 @@
+import { pageMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -5,8 +6,7 @@ import { PageIntro } from '@/components/ui/PageIntro';
 import { SERVICES } from '@/lib/content';
 
 export const metadata: Metadata = {
-  title: '업무 영역',
-  alternates: { canonical: '/services' },
+  ...pageMetadata('업무 영역', '회계감사, 세무자문, 스타트업 지원과 가업승계까지. 기업의 단계와 과제에 맞춘 전문 서비스와 진행 절차를 안내합니다.', '/services'),
 };
 
 export default function ServicesPage() {
