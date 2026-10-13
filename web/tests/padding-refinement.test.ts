@@ -21,8 +21,8 @@ test('landing sections have streamlined and balanced vertical padding', () => {
   assert.match(servicesGrid, /py-16\s+sm:px-8\s+sm:py-24\s+lg:px-10/);
   // StatsBand: proof band rhythm py-12 sm:py-16
   assert.match(statsBand, /py-12\s+sm:gap-8\s+sm:px-8\s+sm:py-16\s+lg:grid-cols-4\s+lg:px-10/);
-  // LatestInsights: reduced from py-20 to py-12 sm:py-16
-  assert.match(latestInsights, /py-12\s+sm:px-8\s+sm:py-16\s+lg:px-10/);
+  // LatestInsights: section rhythm py-16 sm:py-24
+  assert.match(latestInsights, /py-16\s+sm:px-8\s+sm:py-24\s+lg:px-10/);
   // CtaBanner: streamlined padding pb-16 sm:pb-20
   assert.match(ctaBanner, /pb-16\s+sm:px-8\s+sm:pb-20\s+lg:px-10/);
 });

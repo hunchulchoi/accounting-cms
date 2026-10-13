@@ -13,3 +13,17 @@ test('home services use bento layout not equal 4-column grid', () => {
   assert.match(services, /md:col-span-3|lg:col-span-3|col-span-3|col-span-6/);
   assert.match(services, /py-16/);
 });
+
+const insights = readFileSync(
+  new URL('../src/components/landing/LatestInsights.tsx', import.meta.url),
+  'utf8',
+);
+
+test('home insights use featured plus stack layout', () => {
+  assert.doesNotMatch(insights, /lg:grid-cols-3/);
+  assert.match(
+    insights,
+    /lg:grid-cols-\[1\.4fr_1fr\]|lg:grid-cols-2|md:grid-cols-\[/,
+  );
+  assert.match(insights, /insights\[0\]|featured|slice\(1\)/);
+});

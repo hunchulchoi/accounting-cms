@@ -11,8 +11,10 @@ export async function LatestInsights() {
   const insights = await fetchLatestInsights(3);
   if (insights.length === 0) return null;
 
+  const [featured, ...rest] = insights;
+
   return (
-    <section className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
+    <section className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
       <div className="flex items-end justify-between">
         <div>
           <p className="text-sm font-semibold tracking-widest text-accent">
@@ -30,13 +32,24 @@ export async function LatestInsights() {
         </Link>
       </div>
 
-      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {insights.map((post) => (
-          <li key={post.documentId}>
-            <InsightCard post={post} />
+      {insights.length === 1 ? (
+        <ul className="mt-10">
+          <li>
+            <InsightCard post={featured} />
           </li>
-        ))}
-      </ul>
+        </ul>
+      ) : (
+        <ul className="mt-10 grid gap-5 lg:grid-cols-[1.4fr_1fr]">
+          <li>
+            <InsightCard post={featured} />
+          </li>
+          <li className="flex flex-col gap-5">
+            {rest.map((post) => (
+              <InsightCard key={post.documentId} post={post} />
+            ))}
+          </li>
+        </ul>
+      )}
 
       <Link
         href="/insights"
