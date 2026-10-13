@@ -15,25 +15,22 @@ const insightsPage = readFileSync(new URL('../src/app/insights/page.tsx', import
 const contactPage = readFileSync(new URL('../src/app/contact/page.tsx', import.meta.url), 'utf8');
 const searchPage = readFileSync(new URL('../src/app/search/page.tsx', import.meta.url), 'utf8');
 
-test('landing sections have streamlined and balanced vertical padding', () => {
-  // Hero: section padding py-16 sm:py-24 lg:py-28
-  assert.match(hero, /py-16\s+sm:px-8\s+sm:py-24\s+lg:grid-cols-\[1\.05fr_0\.95fr\]\s+lg:gap-14\s+lg:px-10\s+lg:py-28/);
-  // ServicesGrid: bento section rhythm py-16 sm:py-24
-  assert.match(servicesGrid, /py-16\s+sm:px-8\s+sm:py-24\s+lg:px-10/);
-  // StatsBand: proof band rhythm py-12 sm:py-16
-  assert.match(statsBand, /py-12\s+sm:gap-8\s+sm:px-8\s+sm:py-16\s+lg:grid-cols-4\s+lg:px-10/);
-  // LatestInsights: section rhythm py-16 sm:py-24
-  assert.match(latestInsights, /py-16\s+sm:px-8\s+sm:py-24\s+lg:px-10/);
-  // CtaBanner: full-bleed band rhythm py-16 sm:py-20
-  assert.match(ctaBanner, /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:.*lg:px-10/);
+test('landing sections use compact vertical spacing', () => {
+  for (const section of [hero, servicesGrid, latestInsights]) {
+    assert.match(section, /py-10/);
+    assert.match(section, /sm:py-14/);
+    assert.doesNotMatch(section, /(?:sm|lg):py-(?:24|28)/);
+  }
+  assert.match(statsBand, /py-8/);
+  assert.match(ctaBanner, /py-10/);
 });
 
 test('sub-pages have consistent, refined container padding', () => {
   const subPagePaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
   assert.match(aboutPage, subPagePaddingRegex);
-  assert.match(peoplePage, subPagePaddingRegex);
+  assert.match(peoplePage, /px-5 py-10 sm:px-8 sm:py-12 lg:px-10/);
   assert.match(contactPage, subPagePaddingRegex);
-  assert.match(servicesPage, subPagePaddingRegex);
+  assert.match(servicesPage, /px-5 py-10 sm:px-8 sm:py-12 lg:px-10/);
   assert.match(insightsPage, subPagePaddingRegex);
   assert.match(searchPage, subPagePaddingRegex);
 });

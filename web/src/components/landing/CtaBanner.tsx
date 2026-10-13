@@ -4,7 +4,7 @@ import { ctaItem } from '@/lib/nav';
 export function CtaBanner() {
   return (
     <section className="bg-primary text-ink-inverse">
-      <div className="mx-auto flex max-w-[1240px] flex-col items-start gap-6 px-5 py-16 sm:px-8 sm:py-20 lg:flex-row lg:items-center lg:justify-between lg:px-10">
+      <div className="mx-auto flex max-w-[1240px] flex-col items-start gap-6 px-5 py-10 sm:px-8 sm:py-12 lg:flex-row lg:items-center lg:justify-between lg:px-10">
         <div className="max-w-xl">
           <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
             복잡한 세무·회계, 전문가와 바로 상담하세요

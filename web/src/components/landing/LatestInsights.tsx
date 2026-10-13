@@ -14,7 +14,7 @@ export async function LatestInsights() {
   const [featured, ...rest] = insights;
 
   return (
-    <section className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-24 lg:px-10">
+    <section className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
       <div className="flex items-end justify-between">
         <div>
           <p className="text-sm font-semibold tracking-widest text-accent">

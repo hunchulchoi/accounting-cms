@@ -31,7 +31,7 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   return (
-    <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+    <div className="mx-auto max-w-[840px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
       <div className="space-y-4">
         <span
           className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${DOMAIN_BADGE_CLASS[service.slug]}`}
@@ -41,7 +41,7 @@ export default async function ServiceDetailPage({
         <PageIntro title={service.title} lead={service.description} compact />
       </div>
 
-      <section className="mt-12">
+      <section className="mt-8">
         <h2 className="text-xl font-semibold text-ink-primary">제공 서비스</h2>
         <ul className="mt-4 space-y-2.5">
           {service.offerings.map((item) => (
@@ -53,7 +53,7 @@ export default async function ServiceDetailPage({
         </ul>
       </section>
 
-      <section className="mt-12">
+      <section className="mt-8">
         <h2 className="text-xl font-semibold text-ink-primary">진행 절차</h2>
         <ol className="mt-4 space-y-4">
           {service.process.map((p, i) => (
@@ -70,7 +70,7 @@ export default async function ServiceDetailPage({
         </ol>
       </section>
 
-      <div className="mt-12 rounded-2xl bg-primary p-6 text-center sm:p-8">
+      <div className="mt-8 rounded-2xl bg-primary p-6 text-center sm:p-8">
         <p className="text-base font-medium text-ink-inverse">
           이 분야 상담이 필요하신가요?
         </p>

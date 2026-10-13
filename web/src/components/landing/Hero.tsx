@@ -5,7 +5,7 @@ import { ctaItem } from '@/lib/nav';
 export function Hero() {
   return (
     <section className="relative isolate overflow-hidden border-b border-border-sub bg-canvas">
-      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-28">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-10 sm:px-8 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-16">
         <div className="relative lg:py-6">
           <div className="flex flex-wrap items-center gap-3 text-xs font-medium">
             <span className="inline-flex items-center gap-2 rounded-md border border-border-main bg-surface px-3 py-1.5 text-ink-secondary">
@@ -32,7 +32,7 @@ export function Hero() {
               업무 영역 보기
             </Link>
           </div>
-          <div className="mt-12 flex items-center gap-4 border-t border-border-main pt-6">
+          <div className="mt-8 flex items-center gap-4 border-t border-border-main pt-6">
             <div className="flex -space-x-2" aria-hidden="true">
               {[1, 2, 3].map((index) => (
                 <Image key={index} src={`/images/member-${index}.webp`} alt="" width={40} height={40} className="h-10 w-10 rounded-full border-2 border-canvas object-cover" />
@@ -46,7 +46,7 @@ export function Hero() {
         </div>
 
         <figure className="relative lg:pl-2">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-alt shadow-[0_24px_64px_-32px_rgba(15,23,42,0.28)] sm:aspect-[5/4] lg:aspect-[4/5]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-alt shadow-[0_24px_64px_-32px_rgba(15,23,42,0.28)] sm:aspect-[5/4] lg:aspect-[1/1]">
             <Image
               src="/images/advisory-office-v2.webp"
               alt="가상의 회계법인 상담실과 도심 풍경"

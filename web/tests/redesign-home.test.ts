@@ -16,7 +16,7 @@ test('home services use bento layout not equal 4-column grid', () => {
   assert.doesNotMatch(services, /i < 2/);
   assert.match(services, /\/services\/audit/);
   assert.match(services, /shadow-\[0_1px_3px_rgba\(15,23,42,0\.04\)\]/);
-  assert.match(services, /py-16/);
+  assert.match(services, /py-10/);
 });
 
 const insights = readFileSync(

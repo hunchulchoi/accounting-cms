@@ -30,11 +30,13 @@ test('about uses PageIntro and asymmetric values emphasis', () => {
   assert.match(aboutPage, /sm:col-span-2/);
 });
 
-test('services index uses zigzag rows and PageIntro', () => {
+test('services index uses numbered editorial rows, imagery and direct detail links', () => {
   assert.match(servicesPage, /PageIntro/);
   assert.doesNotMatch(servicesPage, /sm:grid-cols-2/);
-  assert.match(servicesPage, /odd:|even:|index % 2|flex-row-reverse/);
-  assert.match(servicesPage, /py-16\s+sm:px-8\s+sm:py-20/);
+  assert.match(servicesPage, /next\/image/);
+  assert.match(servicesPage, /service.offerings/);
+  assert.match(servicesPage, /padStart/);
+  assert.match(servicesPage, /py-10\s+sm:px-8\s+sm:py-12/);
 });
 
 test('service detail CTA uses btn-cta', () => {
