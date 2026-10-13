@@ -9,6 +9,11 @@ const serviceDetailPage = readFileSync(
   'utf8',
 );
 const contactPage = readFileSync(new URL('../src/app/contact/page.tsx', import.meta.url), 'utf8');
+const insightsPage = readFileSync(new URL('../src/app/insights/page.tsx', import.meta.url), 'utf8');
+const insightDetail = readFileSync(
+  new URL('../src/app/insights/[slug]/page.tsx', import.meta.url),
+  'utf8',
+);
 
 test('about uses PageIntro and asymmetric values emphasis', () => {
   assert.match(aboutPage, /PageIntro/);
@@ -31,4 +36,13 @@ test('contact uses split form and info columns', () => {
   assert.match(contactPage, /PageIntro/);
   assert.match(contactPage, /lg:grid-cols-/);
   assert.match(contactPage, /companyInfo\.(tel|email)/);
+});
+
+test('insights index features first item then grid', () => {
+  assert.match(insightsPage, /PageIntro/);
+  assert.match(insightsPage, /slice\(1\)|featured|items\[0\]/);
+});
+
+test('insight detail keeps compact reading width', () => {
+  assert.match(insightDetail, /max-w-\[840px\]/);
 });

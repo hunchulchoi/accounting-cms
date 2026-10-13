@@ -32,9 +32,13 @@ test('sub-pages have consistent, refined container padding', () => {
   const aboutPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
   assert.match(aboutPage, aboutPaddingRegex);
   assert.match(peoplePage, paddingRegex);
-  assert.match(insightsPage, paddingRegex);
   assert.match(contactPage, aboutPaddingRegex);
 
   const servicesPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
   assert.match(servicesPage, servicesPaddingRegex);
+});
+
+test('insights index uses about or services vertical padding rhythm', () => {
+  const insightsPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
+  assert.match(insightsPage, insightsPaddingRegex);
 });

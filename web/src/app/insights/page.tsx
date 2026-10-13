@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 import { cacheLife, cacheTag } from 'next/cache';
 import { fetchInsights } from '@/lib/strapi';
 import { InsightCard } from '@/components/insights/InsightCard';
+import { PageIntro } from '@/components/ui/PageIntro';
 import { DOMAIN_LABELS } from '@/lib/domains';
 
 export const metadata: Metadata = {
@@ -62,13 +63,20 @@ async function InsightsList({
           등록된 인사이트가 없습니다.
         </p>
       ) : (
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((post) => (
-            <li key={post.documentId}>
-              <InsightCard post={post} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <div className="mt-8">
+            <InsightCard post={items[0]} />
+          </div>
+          {items.length > 1 && (
+            <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {items.slice(1).map((post) => (
+                <li key={post.documentId}>
+                  <InsightCard post={post} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
       )}
 
       {pageCount > 1 && (
@@ -98,13 +106,11 @@ export default function InsightsPage({
   searchParams,
 }: PageProps<'/insights'>) {
   return (
-    <div className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
-      <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink-primary">
-        인사이트
-      </h1>
-      <p className="mt-3 max-w-2xl text-base text-ink-secondary">
-        세무·회계·자문 전문가의 최신 칼럼과 리포트를 확인하세요.
-      </p>
+    <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <PageIntro
+        title="인사이트"
+        lead="세무·회계·자문 전문가의 최신 칼럼과 리포트를 확인하세요."
+      />
       <Suspense fallback={<div className="mt-10 h-64 animate-pulse rounded-2xl bg-surface-alt" />}>
         <InsightsList searchParams={searchParams} />
       </Suspense>

@@ -54,15 +54,15 @@ async function InsightDetail({
         ← 인사이트 목록
       </Link>
 
-      <header className="mt-6">
+      <header className="mt-5">
         <span className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${badgeClass}`}>
           {badgeLabel}
         </span>
-        <h1 className="mt-4 text-3xl font-bold leading-[1.25] tracking-[-0.025em] text-ink-primary sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold leading-[1.25] tracking-[-0.025em] text-ink-primary sm:text-4xl">
           {post.title}
         </h1>
-        <p className="mt-4 text-sm text-ink-muted">
-          {post.authorName && <span className="mr-3">{post.authorName}</span>}
+        <p className="mt-2.5 text-sm text-ink-muted">
+          {post.authorName && <span className="mr-2">{post.authorName}</span>}
           {formatDate(post.publishedAt)}
         </p>
       </header>
