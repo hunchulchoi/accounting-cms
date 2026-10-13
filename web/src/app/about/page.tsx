@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { HistoryTimeline } from '@/components/about/HistoryTimeline';
+import { PageIntro } from '@/components/ui/PageIntro';
 import { ABOUT } from '@/lib/content';
 import { companyInfo } from '@/lib/nav';
 
@@ -11,10 +12,8 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-[840px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
-      <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink-primary">
-        법인 소개
-      </h1>
+    <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <PageIntro title="법인 소개" />
 
       {/* 인사말 */}
       <section id="greeting" className="mt-10">
@@ -33,7 +32,7 @@ export default function AboutPage() {
             />
           </div>
           <blockquote className="flex flex-col justify-between">
-            <p className="text-base leading-[1.7] text-ink-secondary">
+            <p className="text-lg leading-[1.7] text-ink-secondary sm:text-xl">
               {ABOUT.greeting.body}
             </p>
             <footer className="mt-6 text-sm font-semibold text-ink-primary">
@@ -50,10 +49,14 @@ export default function AboutPage() {
         </h2>
         <p className="mt-4 text-lg font-medium text-accent">{ABOUT.mission}</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-3">
-          {ABOUT.values.map((v) => (
+          {ABOUT.values.map((v, index) => (
             <li
               key={v.title}
-              className="rounded-2xl border border-border-sub bg-surface p-5"
+              className={`rounded-2xl border border-border-sub bg-surface p-5 ${
+                index === 0
+                  ? 'border-l-4 border-l-gold sm:col-span-2'
+                  : ''
+              }`}
             >
               <h3 className="font-semibold text-ink-primary">{v.title}</h3>
               <p className="mt-2 text-sm leading-[1.5] text-ink-muted">

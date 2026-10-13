@@ -2,11 +2,18 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
+const aboutPage = readFileSync(new URL('../src/app/about/page.tsx', import.meta.url), 'utf8');
 const servicesPage = readFileSync(new URL('../src/app/services/page.tsx', import.meta.url), 'utf8');
 const serviceDetailPage = readFileSync(
   new URL('../src/app/services/[slug]/page.tsx', import.meta.url),
   'utf8',
 );
+
+test('about uses PageIntro and asymmetric values emphasis', () => {
+  assert.match(aboutPage, /PageIntro/);
+  assert.match(aboutPage, /text-xl|text-2xl/);
+  assert.match(aboutPage, /col-span|border-l-4|border-gold|sm:col-span-2/);
+});
 
 test('services index uses zigzag rows and PageIntro', () => {
   assert.match(servicesPage, /PageIntro/);
