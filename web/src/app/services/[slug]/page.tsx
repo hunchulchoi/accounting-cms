@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { PageIntro } from '@/components/ui/PageIntro';
 import { SERVICES } from '@/lib/content';
 import { ctaItem } from '@/lib/nav';
 import { DOMAIN_BADGE_CLASS, DOMAIN_LABELS } from '@/lib/domains';
@@ -30,18 +31,15 @@ export default async function ServiceDetailPage({
   if (!service) notFound();
 
   return (
-    <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 lg:px-10">
-      <span
-        className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${DOMAIN_BADGE_CLASS[service.slug]}`}
-      >
-        {DOMAIN_LABELS[service.slug]}
-      </span>
-      <h1 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-ink-primary">
-        {service.title}
-      </h1>
-      <p className="mt-5 text-lg leading-[1.6] text-ink-secondary">
-        {service.description}
-      </p>
+    <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 sm:py-20 lg:px-10">
+      <header className="space-y-4">
+        <span
+          className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium ${DOMAIN_BADGE_CLASS[service.slug]}`}
+        >
+          {DOMAIN_LABELS[service.slug]}
+        </span>
+        <PageIntro title={service.title} lead={service.description} compact />
+      </header>
 
       <section className="mt-12">
         <h2 className="text-xl font-semibold text-ink-primary">제공 서비스</h2>
@@ -78,7 +76,7 @@ export default async function ServiceDetailPage({
         </p>
         <Link
           href={`${ctaItem.href}?field=${service.slug}`}
-          className="mt-4 inline-flex h-12 items-center rounded-[10px] bg-accent px-8 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
+          className="btn-cta mt-4 bg-accent text-base text-white hover:bg-accent-hover"
         >
           {DOMAIN_LABELS[service.slug]} {ctaItem.label}하기
         </Link>

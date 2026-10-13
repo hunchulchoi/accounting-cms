@@ -30,8 +30,10 @@ test('landing sections have streamlined and balanced vertical padding', () => {
 test('sub-pages have consistent, refined container padding', () => {
   const paddingRegex = /px-5\s+py-10\s+sm:px-8\s+sm:py-12\s+lg:px-10\s+lg:py-14/;
   assert.match(aboutPage, paddingRegex);
-  assert.match(servicesPage, paddingRegex);
   assert.match(peoplePage, paddingRegex);
   assert.match(insightsPage, paddingRegex);
   assert.match(contactPage, paddingRegex);
+
+  const servicesPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
+  assert.match(servicesPage, servicesPaddingRegex);
 });
