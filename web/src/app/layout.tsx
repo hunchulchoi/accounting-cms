@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { MobileContactBar } from '@/components/layout/MobileContactBar';
 import { ActivePopups } from '@/components/popup/ActivePopups';
 import './globals.css';
 
@@ -33,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
       </head>
-      <body className="flex min-h-full flex-col">
+      <body className="flex min-h-full flex-col pb-[calc(88px+env(safe-area-inset-bottom))] sm:pb-0">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <ActivePopups />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <MobileContactBar />
       </body>
     </html>
   );
