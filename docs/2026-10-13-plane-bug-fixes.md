@@ -1,5 +1,18 @@
 # Plane QA 버그 수정 — 2026-10-13
 
+## QA 재점검 후속 수정
+
+- 사용자 운영 재점검에서 #23–28, #30–31의 해결을 확인했다.
+- #6: 공개 REST의 insight/member/history/popup 목록 및 상세 조회에 `global::published-only` 적용. 명시적 draft·배열·객체 status는 403, 일반 조회는 published로 고정한다. 관리자 content-manager 미리보기는 별도 경로다.
+- QA 초안 `[QA테스트] XSS 재점검` (`rol8hhahbspja1bccxoa9hye`)을 개인 관리자 로그인 후 삭제했다. CMS 목록에 기존 발행 글 1건만 남은 것을 확인했다.
+- #12: 홈·법인소개·업무영역·구성원·상담·인사이트·검색에 서로 다른 설명과 페이지별 OG/Twitter 메타데이터 적용. 검색 canonical은 `/search`. 기본 1200×630 PNG 공유 이미지 추가, 글 상세는 기존 동적 이미지 경로를 명시했다.
+- #7: DESIGN.md의 모바일(<640px) 하단 상담 바 복구. 48px 버튼, 안전 영역 패딩, 본문 하단 여백을 적용한다. 모달과 헤더보다 낮은 z-index를 사용한다.
+- #29: 로컬 운영 설정에서 Turnstile 키와 문의 수신 webhook을 찾지 못했다. 실제 운영 설정을 요청했으며 진행 중 상태를 유지한다.
+
+검증: 웹 87개·CMS 25개 테스트 통과. CMS 프로덕션 빌드 성공. 웹은 환경의 Turbopack 포트 제한으로 Webpack 빌드와 TypeScript 검사를 통과했으며, 브라우저 CSS 검증에는 프로덕션과 동일한 `@tailwindcss/turbopack` 로더로 생성한 스타일을 사용했다. 모바일 390px에서 버튼 350×48px, 가로 넘침 없음, 데스크톱에서 숨김. 각 페이지 canonical과 공유 이미지 메타데이터 HTTP 200 확인. 기본 이미지 PNG HTTP 200 및 한글 렌더링 확인.
+
+운영 반영 여부는 푸시 후 별도로 확인한다.
+
 ## 수정 결과
 
 | 이슈 | 수정 | 상태 |
