@@ -9,7 +9,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-56 h-[34rem] w-[34rem] rounded-full border border-white/[0.08] sm:right-[-8rem] sm:top-[-22rem]"
       />
-      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-20">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-28">
         <div className="relative">
           <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-gold-soft sm:text-sm">
             <span aria-hidden="true" className="h-px w-8 bg-gold-soft" />
@@ -27,13 +27,13 @@ export function Hero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link
               href={ctaItem.href}
-              className="inline-flex h-12 items-center justify-center rounded-[10px] bg-accent px-7 text-base font-semibold text-white transition-colors hover:bg-accent-hover"
+              className="btn-cta bg-accent text-white hover:bg-accent-hover"
             >
               {ctaItem.label}
             </Link>
             <Link
               href="/services"
-              className="inline-flex h-12 items-center justify-center rounded-[10px] border border-white/30 px-7 text-base font-semibold text-ink-inverse transition-colors hover:bg-white/10"
+              className="btn-cta border border-white/30 text-ink-inverse hover:bg-white/10"
             >
               업무 영역 보기
             </Link>
@@ -52,17 +52,6 @@ export function Hero() {
             sizes="(min-width: 1024px) 42vw, (min-width: 640px) 80vw, 100vw"
             className="object-cover"
           />
-          <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-white/20 bg-primary/90 p-5 text-ink-inverse shadow-lg backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-6">
-            <p className="text-xs font-semibold tracking-[0.16em] text-gold-soft">
-              ADVISORY, WITH CLARITY
-            </p>
-            <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
-              필요한 순간, 정확한 자문
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-white/80">
-              회계감사 · 세무자문 · 재무자문
-            </p>
-          </figcaption>
         </figure>
       </div>
     </section>

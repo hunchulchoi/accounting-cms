@@ -15,8 +15,8 @@ const insightsPage = readFileSync(new URL('../src/app/insights/page.tsx', import
 const contactPage = readFileSync(new URL('../src/app/contact/page.tsx', import.meta.url), 'utf8');
 
 test('landing sections have streamlined and balanced vertical padding', () => {
-  // Hero: compact padding py-12 sm:py-16 lg:py-20
-  assert.match(hero, /py-12\s+sm:px-8\s+sm:py-16\s+lg:grid-cols-\[1\.05fr_0\.95fr\]\s+lg:gap-14\s+lg:px-10\s+lg:py-20/);
+  // Hero: section padding py-16 sm:py-24 lg:py-28
+  assert.match(hero, /py-16\s+sm:px-8\s+sm:py-24\s+lg:grid-cols-\[1\.05fr_0\.95fr\]\s+lg:gap-14\s+lg:px-10\s+lg:py-28/);
   // ServicesGrid: reduced from py-20 to py-12 sm:py-16
   assert.match(servicesGrid, /py-12\s+sm:px-8\s+sm:py-16\s+lg:px-10/);
   // StatsBand: reduced from py-14 to py-10 sm:py-12
