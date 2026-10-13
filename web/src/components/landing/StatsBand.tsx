@@ -41,7 +41,7 @@ export function StatsBand() {
 
   return (
     <section ref={sectionRef} className="border-y border-border-sub bg-surface-alt">
-      <dl className="mx-auto grid max-w-[1240px] grid-cols-2 gap-8 px-5 py-14 sm:px-8 lg:grid-cols-4 lg:px-10">
+      <dl className="mx-auto grid max-w-[1240px] grid-cols-2 gap-6 px-5 py-10 sm:gap-8 sm:px-8 sm:py-12 lg:grid-cols-4 lg:px-10">
         {STATS.map((stat, index) => (
           <div
             key={stat.label}

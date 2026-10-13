@@ -12,13 +12,13 @@ export async function LatestInsights() {
   if (insights.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:px-10">
+    <section className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
       <div className="flex items-end justify-between">
         <div>
           <p className="text-sm font-semibold tracking-widest text-accent">
             INSIGHTS
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-ink-primary">
+          <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.025em] text-ink-primary sm:text-3xl">
             최신 인사이트
           </h2>
         </div>
@@ -30,7 +30,7 @@ export async function LatestInsights() {
         </Link>
       </div>
 
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {insights.map((post) => (
           <li key={post.documentId}>
             <InsightCard post={post} />

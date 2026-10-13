@@ -10,15 +10,15 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:px-10">
+    <div className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink-primary">
         업무 영역
       </h1>
-      <p className="mt-4 max-w-2xl text-base text-ink-secondary">
+      <p className="mt-3 max-w-2xl text-base text-ink-secondary">
         회계감사부터 가업승계까지, 각 분야 전문가가 책임지는 4대 핵심 서비스입니다.
       </p>
 
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+      <ul className="mt-8 grid gap-5 sm:grid-cols-2">
         {SERVICES.map((service) => (
           <li key={service.slug}>
             <Link

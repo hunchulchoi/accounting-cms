@@ -3,8 +3,8 @@ import { ctaItem } from '@/lib/nav';
 
 export function CtaBanner() {
   return (
-    <section className="mx-auto max-w-[1240px] px-5 pb-24 sm:px-8 lg:px-10">
-      <div className="rounded-3xl bg-primary px-6 py-14 text-center text-ink-inverse sm:px-12">
+    <section className="mx-auto max-w-[1240px] px-5 pb-16 sm:px-8 sm:pb-20 lg:px-10">
+      <div className="rounded-3xl bg-primary px-6 py-10 text-center text-ink-inverse sm:px-12 sm:py-12">
         <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
           복잡한 세무·회계, 전문가와 30초 상담으로 시작하세요
         </h2>

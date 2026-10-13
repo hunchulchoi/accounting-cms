@@ -10,15 +10,15 @@ const DESCRIPTIONS: Record<string, string> = {
 
 export function ServicesGrid() {
   return (
-    <section className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:px-10">
+    <section className="mx-auto max-w-[1240px] px-5 py-12 sm:px-8 sm:py-16 lg:px-10">
       <p className="text-sm font-semibold tracking-widest text-accent">
         CORE SERVICES
       </p>
-      <h2 className="mt-3 text-3xl font-bold tracking-[-0.025em] text-ink-primary">
+      <h2 className="mt-2.5 text-2xl font-bold tracking-[-0.025em] text-ink-primary sm:text-3xl">
         핵심 업무 영역
       </h2>
 
-      <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {serviceLinks.map((service) => (
           <li key={service.href}>
             <Link

@@ -98,11 +98,11 @@ export default function InsightsPage({
   searchParams,
 }: PageProps<'/insights'>) {
   return (
-    <div className="mx-auto max-w-[1240px] px-5 py-16 sm:px-8 lg:px-10">
+    <div className="mx-auto max-w-[1240px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink-primary">
         인사이트
       </h1>
-      <p className="mt-4 max-w-2xl text-base text-ink-secondary">
+      <p className="mt-3 max-w-2xl text-base text-ink-secondary">
         세무·회계·자문 전문가의 최신 칼럼과 리포트를 확인하세요.
       </p>
       <Suspense fallback={<div className="mt-10 h-64 animate-pulse rounded-2xl bg-surface-alt" />}>

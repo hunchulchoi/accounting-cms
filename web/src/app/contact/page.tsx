@@ -24,11 +24,11 @@ export default function ContactPage({
   searchParams,
 }: PageProps<'/contact'>) {
   return (
-    <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 lg:px-10">
+    <div className="mx-auto max-w-[840px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink-primary">
         상담 문의
       </h1>
-      <p className="mt-4 text-base text-ink-secondary">
+      <p className="mt-3 text-base text-ink-secondary">
         간단한 정보만 남겨주시면 담당 분야 전문가가 직접 연락드립니다.
       </p>
 

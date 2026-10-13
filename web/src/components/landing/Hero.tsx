@@ -9,7 +9,7 @@ export function Hero() {
         aria-hidden="true"
         className="pointer-events-none absolute -right-32 -top-56 h-[34rem] w-[34rem] rounded-full border border-white/[0.08] sm:right-[-8rem] sm:top-[-22rem]"
       />
-      <div className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10 lg:py-24">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:px-10 lg:py-20">
         <div className="relative">
           <p className="flex items-center gap-3 text-xs font-semibold tracking-[0.2em] text-gold-soft sm:text-sm">
             <span aria-hidden="true" className="h-px w-8 bg-gold-soft" />

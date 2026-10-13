@@ -10,13 +10,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-[840px] px-5 py-16 sm:px-8 lg:px-10">
+    <div className="mx-auto max-w-[840px] px-5 py-10 sm:px-8 sm:py-12 lg:px-10 lg:py-14">
       <h1 className="text-3xl font-bold tracking-[-0.025em] text-ink-primary">
         법인 소개
       </h1>
 
       {/* 인사말 */}
-      <section id="greeting" className="mt-12">
+      <section id="greeting" className="mt-10">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">
           {ABOUT.greeting.title}
         </h2>
@@ -31,7 +31,7 @@ export default function AboutPage() {
       </section>
 
       {/* 미션 & 핵심 가치 */}
-      <section id="mission" className="mt-16">
+      <section id="mission" className="mt-12">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">
           미션 & 핵심 가치
         </h2>
@@ -52,7 +52,7 @@ export default function AboutPage() {
       </section>
 
       {/* 연혁 */}
-      <section id="history" className="mt-16">
+      <section id="history" className="mt-12">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">
           연혁
         </h2>
@@ -62,7 +62,7 @@ export default function AboutPage() {
       </section>
 
       {/* 오시는 길 */}
-      <section id="location" className="mt-16">
+      <section id="location" className="mt-12">
         <h2 className="text-2xl font-semibold tracking-[-0.02em] text-ink-primary">
           오시는 길
         </h2>
