@@ -14,7 +14,10 @@
 
 ## 2. 콘텐츠 종류
 
-왼쪽 메뉴의 **Content Manager** 에서 4개 컬렉션을 관리합니다.
+로그인 후 **콘텐츠 운영** 홈에서 글 작성·구성원 등록·연혁 추가·공지 등록을 바로 시작할 수 있습니다.
+왼쪽 메뉴의 **인사이트 / 구성원 / 법인 연혁 / 팝업·공지** 바로가기나 **콘텐츠 관리**에서 목록을 엽니다.
+입력 항목은 한글 라벨과 도움말로 표시되며, 권한이 있는 콘텐츠와 등록 버튼만 표시됩니다.
+한국어 기본 메뉴는 **내 프로필 → Interface language → 한국어**에서 선택하세요.
 
 | 컬렉션 | 용도 | 화면 표시 |
 |--------|------|-----------|
@@ -25,7 +28,7 @@
 
 ## 3. 인사이트 글 쓰기
 
-1. Content Manager → **Insight** → **Create new entry**
+1. 운영 홈 → **인사이트 → 글 작성** (또는 왼쪽 인사이트 목록에서 새 항목 생성)
 2. 입력 항목:
    - `title`: 제목
    - `slug`: URL 경로 (예: `2026-tax-reform` — 영문·숫자·하이픈)
@@ -40,7 +43,7 @@
 
 ## 4. 구성원 등록
 
-1. Content Manager → **Member** → **Create new entry**
+1. 운영 홈 → **구성원 → 구성원 등록**
 2. `name`(필수), `nameEn`, `role` (`representative`/`partner`/`employee`),
    `department`, `email`, `bio`(경력 소개), `photo`(프로필 사진),
    `specialties`(전문분야 — domain + label, 여러 개 가능),
@@ -49,12 +52,12 @@
 
 ## 5. 연혁 추가
 
-- **History** 컬렉션에 `year`, `month`, `description`, `isMajor`
+- 운영 홈 → **법인 연혁 → 연혁 추가**에서 `year`, `month`, `description`, `isMajor`
   (주요 성과 강조 여부), `sortOrder` 입력 후 Publish.
 
 ## 6. 팝업/배너 공지
 
-1. Content Manager → **Popup** → **Create new entry**
+1. 운영 홈 → **팝업·공지 → 공지 등록**
 2. `title` (필수), `linkUrl`(클릭 시 이동 경로, 예: `/insights/abc` 또는
    외부 URL), `startAt`/`endAt`(노출 기간 — 이 기간 외에는 자동 숨김),
    `isActive`(ON/OFF 스위치), `displayType`:
