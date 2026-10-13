@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useState } from 'react';
 import { gnbItems, ctaItem } from '@/lib/nav';
 import { SearchBox } from '@/components/search/SearchBox';
@@ -11,8 +12,14 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 bg-primary/95 text-ink-inverse shadow-[0_1px_2px_rgba(0,0,0,0.05)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-5 sm:px-8 lg:px-10">
-        <Link href="/" className="text-lg font-bold tracking-tight">
-          회계법인
+        <Link href="/" aria-label="Horizon Trust 홈" className="inline-flex shrink-0 items-center">
+          <Image
+            src="/images/horizon-trust-logo.svg"
+            alt="Horizon Trust 회계법인 로고"
+            width={188}
+            height={40}
+            priority
+          />
         </Link>
 
         {/* Desktop GNB */}

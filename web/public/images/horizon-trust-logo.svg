@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" fill="none">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 47h45" stroke="#FEF3C7" stroke-width="2.5"/>
+    <path d="M15 47V15h12v20h8V15h11v32" stroke="#fff" stroke-width="3"/>
+    <path d="M21 40a9 9 0 0 1 18 0" stroke="#FEF3C7" stroke-width="2.5"/>
+  </g>
+  <text x="68" y="31" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="2.1">HORIZON TRUST</text>
+  <text x="69" y="50" fill="#CBD5E1" font-family="Arial, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif" font-size="10" font-weight="500" letter-spacing="1.2">회계 · 세무 · 재무자문</text>
+</svg>

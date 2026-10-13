@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { footerGroups, companyInfo } from '@/lib/nav';
 
 export function SiteFooter() {
@@ -7,7 +8,15 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-[1240px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[2fr_1fr_1fr] lg:px-10">
         {/* Company info (IA §5) */}
         <div>
-          <p className="text-lg font-bold text-ink-inverse">{companyInfo.name}</p>
+          <Link href="/" className="inline-flex items-center" aria-label="Horizon Trust 홈">
+            <Image
+              src="/images/horizon-trust-logo.svg"
+              alt="Horizon Trust 회계법인 로고"
+              width={188}
+              height={40}
+            />
+          </Link>
+          <p className="mt-3 text-sm font-semibold text-ink-inverse/80">{companyInfo.name}</p>
           <dl className="mt-4 space-y-1.5 text-sm">
             <div className="flex gap-2">
               <dt className="shrink-0 text-ink-inverse/60">대표</dt>
