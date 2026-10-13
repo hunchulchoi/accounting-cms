@@ -30,10 +30,15 @@ function MemberDialog({ member, onClose }: { member: MemberSummary; onClose: () 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
+    const previousFocus = document.activeElement;
     dialog.showModal();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    return () => { dialog.close(); document.body.style.overflow = previousOverflow; };
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus instanceof HTMLElement) previousFocus.focus();
+    };
   }, []);
   return (
     <dialog ref={ref} aria-labelledby="member-dialog-title" onCancel={onClose} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} className="fixed m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl bg-surface p-0 shadow-[0_25px_50px_-12px_rgba(15,23,42,0.25)] backdrop:bg-primary/50 backdrop:backdrop-blur-sm">
