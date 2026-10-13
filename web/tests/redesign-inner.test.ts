@@ -8,6 +8,7 @@ const serviceDetailPage = readFileSync(
   new URL('../src/app/services/[slug]/page.tsx', import.meta.url),
   'utf8',
 );
+const contactPage = readFileSync(new URL('../src/app/contact/page.tsx', import.meta.url), 'utf8');
 
 test('about uses PageIntro and asymmetric values emphasis', () => {
   assert.match(aboutPage, /PageIntro/);
@@ -24,4 +25,10 @@ test('services index uses zigzag rows and PageIntro', () => {
 
 test('service detail CTA uses btn-cta', () => {
   assert.match(serviceDetailPage, /btn-cta/);
+});
+
+test('contact uses split form and info columns', () => {
+  assert.match(contactPage, /PageIntro/);
+  assert.match(contactPage, /lg:grid-cols-/);
+  assert.match(contactPage, /companyInfo\.(tel|email)/);
 });

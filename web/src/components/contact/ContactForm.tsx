@@ -97,7 +97,7 @@ export function ContactForm({ initialField }: { initialField?: string }) {
       <button
         type="submit"
         disabled={pending}
-        className="h-12 w-full rounded-[10px] bg-accent text-base font-semibold text-white transition-colors hover:bg-accent-hover disabled:opacity-60 sm:w-auto sm:px-10"
+        className="btn-cta h-12 w-full bg-accent text-base font-semibold text-white hover:bg-accent-hover disabled:opacity-60 sm:w-auto sm:px-10"
       >
         {pending ? '접수 중…' : '상담 신청하기'}
       </button>

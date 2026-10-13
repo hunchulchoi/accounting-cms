@@ -33,7 +33,7 @@ test('sub-pages have consistent, refined container padding', () => {
   assert.match(aboutPage, aboutPaddingRegex);
   assert.match(peoplePage, paddingRegex);
   assert.match(insightsPage, paddingRegex);
-  assert.match(contactPage, paddingRegex);
+  assert.match(contactPage, aboutPaddingRegex);
 
   const servicesPaddingRegex = /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:px-10/;
   assert.match(servicesPage, servicesPaddingRegex);
