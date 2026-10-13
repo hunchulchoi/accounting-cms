@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Suspense } from 'react';
 import { searchDocs, type SearchHit } from '@/lib/search';
 import { PageIntro } from '@/components/ui/PageIntro';
+import { sanitizeHighlight } from '@/lib/html-safety';
 
 export const metadata: Metadata = {
   title: '통합 검색',
@@ -25,14 +26,14 @@ function HitItem({ item }: { item: SearchHit }) {
         </span>
         <p
           className="mt-1 text-base font-semibold text-ink-primary [&_em]:not-italic [&_em]:text-accent"
-          dangerouslySetInnerHTML={{
-            __html: item.fragments.length && item.docType !== 'member' ? item.fragments[0] : item.title,
-          }}
-        />
+        >
+          {item.fragments.length && item.docType !== 'member' ?
+            <span dangerouslySetInnerHTML={{ __html: sanitizeHighlight(item.fragments[0]) }} /> : item.title}
+        </p>
         {item.fragments.length > 1 && (
           <p
             className="mt-1.5 text-sm leading-[1.5] text-ink-muted [&_em]:not-italic [&_em]:font-medium [&_em]:text-gold"
-            dangerouslySetInnerHTML={{ __html: item.fragments[1] }}
+            dangerouslySetInnerHTML={{ __html: sanitizeHighlight(item.fragments[1]) }}
           />
         )}
         {!item.fragments.length && item.excerpt && (

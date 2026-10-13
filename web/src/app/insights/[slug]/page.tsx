@@ -9,6 +9,7 @@ import { DOMAIN_BADGE_CLASS, DOMAIN_LABELS } from '@/lib/domains';
 import { formatDate } from '@/components/insights/InsightCard';
 import { ctaItem } from '@/lib/nav';
 import { DEMO_INSIGHTS } from '@/lib/content';
+import { sanitizeRichText } from '@/lib/html-safety';
 
 async function getInsight(slug: string) {
   'use cache';
@@ -105,7 +106,7 @@ async function InsightDetail({
       {post.content && (
         <div
           className="prose mt-12 max-w-none text-base leading-[1.8] text-ink-primary [&_h2]:mt-12 [&_h2]:border-b [&_h2]:border-border-sub [&_h2]:pb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mb-6 [&_ul]:mb-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-accent [&_a]:underline [&_blockquote]:border-l-4 [&_blockquote]:border-accent [&_blockquote]:bg-surface-alt [&_blockquote]:p-4 [&_blockquote]:rounded-r-xl [&_blockquote]:text-ink-secondary [&_img]:rounded-xl [&_img]:shadow-md"
-          dangerouslySetInnerHTML={{ __html: post.content }}
+          dangerouslySetInnerHTML={{ __html: sanitizeRichText(post.content) }}
         />
       )}
 

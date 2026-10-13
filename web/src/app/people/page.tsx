@@ -4,6 +4,7 @@ import { fetchMembers } from '@/lib/strapi';
 import { DEMO_MEMBERS } from '@/lib/content';
 import { PeopleGrid } from '@/components/people/PeopleGrid';
 import { PageIntro } from '@/components/ui/PageIntro';
+import { sanitizeRichText } from '@/lib/html-safety';
 
 export const metadata: Metadata = {
   title: '구성원 소개',
@@ -25,7 +26,7 @@ export default async function PeoplePage() {
         lead="기업의 과제를 함께 풀어갈 회계·세무 전문가를 만나보세요."
       />
 
-      <PeopleGrid members={members} />
+      <PeopleGrid members={members.map(member => ({ ...member, bio: member.bio ? sanitizeRichText(member.bio) : null }))} />
     </div>
   );
 }
