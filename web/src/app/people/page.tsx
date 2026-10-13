@@ -5,6 +5,7 @@ import { DEMO_MEMBERS } from '@/lib/content';
 import { PeopleGrid } from '@/components/people/PeopleGrid';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { sanitizeRichText } from '@/lib/html-safety';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: '구성원 소개',
@@ -26,7 +27,9 @@ export default async function PeoplePage() {
         lead="기업의 과제를 함께 풀어갈 회계·세무 전문가를 만나보세요."
       />
 
-      <PeopleGrid members={members.map(member => ({ ...member, bio: member.bio ? sanitizeRichText(member.bio) : null }))} />
+      <Suspense fallback={<p className="mt-6 text-ink-muted">구성원을 불러오는 중입니다.</p>}>
+        <PeopleGrid members={members.map(member => ({ ...member, bio: member.bio ? sanitizeRichText(member.bio) : null }))} />
+      </Suspense>
     </div>
   );
 }

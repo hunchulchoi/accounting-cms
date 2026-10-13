@@ -3,7 +3,7 @@ import { Suspense } from 'react';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { PageIntro } from '@/components/ui/PageIntro';
 import { companyInfo } from '@/lib/nav';
-import { DOMAIN_LABELS } from '@/lib/domains';
+import { contactField } from '@/lib/contact-validation';
 
 export const metadata: Metadata = {
   title: '상담 문의',
@@ -16,9 +16,8 @@ async function ContactFormLoader({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { field } = await searchParams;
-  const initialField =
-    typeof field === 'string' && field in DOMAIN_LABELS ? field : 'general';
-  return <ContactForm initialField={initialField} />;
+  const initialField = contactField(field);
+  return <ContactForm key={initialField} initialField={initialField} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />;
 }
 
 export default function ContactPage({

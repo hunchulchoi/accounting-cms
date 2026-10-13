@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { MemberSummary } from '@/lib/strapi';
 import { getMemberPhoto } from '@/lib/member-image';
 import { DOMAIN_BADGE_CLASS, DOMAIN_LABELS, ROLE_LABELS } from '@/lib/domains';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { peopleField, peopleFilterQuery } from '@/lib/people-filter';
 
 const FILTERS = [
   { key: 'all', label: '전체' },
@@ -62,7 +64,15 @@ function MemberDialog({ member, onClose }: { member: MemberSummary; onClose: () 
 }
 
 export function PeopleGrid({ members }: { members: MemberSummary[] }) {
-  const [filter, setFilter] = useState('all');
+  const params = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+  const filter = peopleField(params);
+  const setFilter = (field: string) => {
+    const query = peopleFilterQuery(params.toString(), field);
+    router.replace(`${pathname}${query ? `?${query}` : ''}`, { scroll: false });
+    setSelected(null);
+  };
   const [selected, setSelected] = useState<MemberSummary | null>(null);
   const closeDialog = useCallback(() => setSelected(null), []);
   const visible = filter === 'all' ? members : members.filter((m) => m.specialties.some((s) => s.domain === filter));
