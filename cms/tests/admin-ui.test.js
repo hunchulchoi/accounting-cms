@@ -80,3 +80,14 @@ test('homepage handles loading, permission failure, and accounts without content
   assert.match(empty, /콘텐츠 접근 권한/);
   assert.doesNotMatch(empty, /href="\/content-manager/);
 });
+
+test('self hosted admin hides promotional flags and cloud plugin by default, with explicit opt in', () => {
+  const admin = loadAdmin('../../config/admin.ts', {}).default;
+  const plugins = loadAdmin('../../config/plugins.ts', {}).default;
+  const env = Object.assign((key, fallback) => fallback, { bool: (key, fallback) => fallback });
+  assert.deepEqual(admin({ env }).flags, { nps: false, promoteEE: false, docLinks: false });
+  assert.equal(plugins({ env })['strapi-cloud'].enabled, false);
+  const enabledEnv = Object.assign((key, fallback) => fallback, { bool: () => true });
+  assert.equal(admin({ env: enabledEnv }).flags.promoteEE, true);
+  assert.equal(plugins({ env: enabledEnv })['strapi-cloud'].enabled, true);
+});

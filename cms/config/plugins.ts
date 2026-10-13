@@ -24,6 +24,7 @@ const deniedTypes = [
 ];
 
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
+  'strapi-cloud': { enabled: env.bool('STRAPI_CLOUD_ENABLED', false) },
   'users-permissions': {
     config: {
       jwtManagement: 'refresh',
