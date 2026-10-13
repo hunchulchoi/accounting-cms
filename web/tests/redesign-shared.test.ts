@@ -7,6 +7,9 @@ const pageIntroPath = new URL('../src/components/ui/PageIntro.tsx', import.meta.
 
 test('globals enforce Korean keep-all and CTA spring interactions', () => {
   assert.match(globals, /word-break:\s*keep-all/);
+  assert.match(globals, /text-wrap:\s*balance/);
+  assert.match(globals, /scroll-behavior:\s*smooth/);
+  assert.match(globals, /scroll-behavior:\s*auto/);
   assert.match(globals, /\.btn-cta\b/);
   assert.match(globals, /@layer components\s*\{[\s\S]*\.btn-cta\b/);
   assert.match(globals, /\.btn-cta:disabled\s*\{\s*transform:\s*none/);

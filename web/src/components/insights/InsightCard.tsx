@@ -28,27 +28,20 @@ export function InsightCard({
           featured ? 'lg:aspect-auto lg:min-h-[280px] lg:w-1/2 lg:shrink-0' : ''
         }`}
       >
-        {post.thumbnailUrl ? (
           <Image
-            src={post.thumbnailUrl}
-            alt=""
+            src={post.thumbnailUrl ?? '/images/advisory-office-v2.webp'}
+            alt={post.thumbnailUrl ? '' : '데모 이미지: 가상의 회계법인 상담 공간'}
             fill
             sizes={
               featured
                 ? '(min-width: 1024px) 66vw, 100vw'
                 : '(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw'
             }
-            className="object-cover"
+            className="object-cover transition-transform duration-700 group-hover:scale-[1.03] motion-reduce:transform-none"
           />
-        ) : (
-          <div className="flex h-full items-center justify-center text-ink-muted/40">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-              <rect x="3" y="3" width="18" height="18" rx="2" />
-              <circle cx="9" cy="9" r="2" />
-              <path d="m21 15-3.5-3.5L9 20" />
-            </svg>
-          </div>
-        )}
+          {!post.thumbnailUrl && (
+            <span className="absolute bottom-3 left-3 rounded-md bg-surface px-2 py-1 text-xs text-ink-secondary">데모 이미지</span>
+          )}
       </div>
       <div
         className={`flex flex-1 flex-col p-5 ${
