@@ -173,3 +173,111 @@ export const DEMO_MEMBERS = [
   },
 ];
 
+export interface DemoInsightDetail {
+  id: number;
+  documentId: string;
+  title: string;
+  slug: string;
+  category: string;
+  excerpt: string;
+  publishedAt: string;
+  thumbnailUrl: string;
+  authorName: string;
+  content: string;
+}
+
+export const DEMO_INSIGHTS: DemoInsightDetail[] = [
+  {
+    id: 1,
+    documentId: 'demo-insight-1',
+    title: '2026 세법 개정안: 법인세 주요 변화와 기업 실무 대응 가이드',
+    slug: '2026-tax-reform',
+    category: 'tax',
+    excerpt: '중소·벤처기업 특별세액감면 연장 및 R&D 세액공제율 개편에 따른 실무 점검 체크리스트와 대응 전략을 살펴봅니다.',
+    publishedAt: '2026-10-12T09:00:00.000Z',
+    thumbnailUrl: '/images/advisory-office-v2.webp',
+    authorName: '이수진 파트너 세무사',
+    content: `
+      <p class="lead text-lg font-medium text-ink-secondary mb-8">
+        2026년도 정기 국회를 통과한 세법 개정안은 미래 성장 동력 확보를 위한 R&D 투자 인센티브 강화와 중소·중견기업의 고용·투자 세제 지원 확대에 방점이 찍혀 있습니다. 본 리포트에서는 주요 개정 사항과 기업 재무담당자가 즉시 점검해야 할 핵심 실무 포인트를 정리합니다.
+      </p>
+
+      <h2>1. R&D 및 국가전략기술 투자 세액공제 개편</h2>
+      <p>
+        신성장·원천기술 및 국가전략기술에 대한 연구개발비 세액공제 적용 기한이 연장되었으며, 특히 중소기업의 일반 R&D 당기분 세액공제 기본율이 일부 상향 조정되었습니다. 이에 따라 연구소 전담 요원 인건비 산정 및 연구개발계획서의 사전 증빙 체계 구축이 더욱 중요해졌습니다.
+      </p>
+      
+      <div class="my-8 overflow-hidden rounded-2xl border border-border-sub bg-surface-alt p-6">
+        <h4 class="text-base font-semibold text-ink-primary mb-2">💡 실무 핵심 체크리스트</h4>
+        <ul class="list-disc pl-5 space-y-1 text-sm text-ink-secondary">
+          <li>연구전담부서 인력의 전담성 입증 서류 및 연구노트 실시간 작성 여부 점검</li>
+          <li>위탁·공동 R&D 비용의 적격 계약서 및 정산 내역 사전 확보</li>
+          <li>투자세액공제 대상 유형자산의 취득 및 사업용 자산 여부 검증</li>
+        </ul>
+      </div>
+
+      <h2>2. 중소기업 특별세액감면 및 통합고용세액공제 점검</h2>
+      <p>
+        지방 소재 중소기업에 대한 감면율 우대 기조는 유지되나, 수도권 과밀억제권역 내 입주 기업에 대한 감면율 적용 요건이 엄격해졌습니다. 또한 고용 증가 인원에 대한 사후 관리 요건(최소 유지 기간 2년)을 위반할 경우 기공제받은 세액의 추징 리스크가 존재하므로 상시근로자 수 관리가 필수적입니다.
+      </p>
+
+      <h2>3. 세무조사 대응 및 과세관청 검증 동향</h2>
+      <p>
+        최근 국세청은 빅데이터 기반의 세원 분석 시스템을 활용하여 가공 경비 계상, 연구개발비 부당 공제, 특수관계인 간 부당행위계산 부인 혐의를 정밀 스크리닝하고 있습니다. 정기 세무조사 대상 선정 전 자체 세무진단(Health Check)을 통해 취약점을 선제적으로 소명하는 프로세스가 권장됩니다.
+      </p>
+    `,
+  },
+  {
+    id: 2,
+    documentId: 'demo-insight-2',
+    title: '내부회계관리제도(K-SOX) 고도화와 감사 대응 핵심 포인트',
+    slug: 'internal-accounting-control',
+    category: 'audit',
+    excerpt: '자산 2조 원 이상 상장사의 연결 내부회계 도입 확대에 따른 IT 통제 및 감사인 커뮤니케이션 성공 전략을 분석합니다.',
+    publishedAt: '2026-10-08T09:00:00.000Z',
+    thumbnailUrl: '/images/hero-advisory.webp',
+    authorName: '김태현 대표 공인회계사',
+    content: `
+      <p class="lead text-lg font-medium text-ink-secondary mb-8">
+        외부감사법 개정 이후 내부회계관리제도는 단순한 컴플라이언스 절차를 넘어 기업 지배구조와 재무 신뢰성을 가늠하는 핵심 지표로 자리 잡았습니다. 특히 연결 기준 내부회계관리제도 감사가 본격화됨에 따라 해외 및 국내 종속회사의 통제 체계 연계가 기업들의 최우선 과제로 부상했습니다.
+      </p>
+
+      <h2>1. IT 일반 통제(ITGC)의 중요성 급증</h2>
+      <p>
+        재무보고에 영향을 미치는 전사적 자원관리(ERP) 시스템의 접근 권한 관리, 프로그램 변경 통제, 전산 운영 통제 미비로 인한 비적정 의견 위험이 급증하고 있습니다. 데이터베이스에 대한 직접 접근 통제(DBAC) 및 업무 분장(SoD) 위배 사례를 상시 모니터링해야 합니다.
+      </p>
+
+      <h2>2. 경영진 검토 통제(MRC)의 정밀한 문서화</h2>
+      <p>
+        충당부채, 자산손상 검토, 공정가치 평가 등 주관적 판단이 개입되는 결산 항목에 대해 경영진이 어떤 가정과 데이터를 검토했는지에 대한 증빙이 핵심 감사의견 포인트가 되고 있습니다.
+      </p>
+    `,
+  },
+  {
+    id: 3,
+    documentId: 'demo-insight-3',
+    title: '스타트업 시리즈 B 투자 유치를 위한 재무실사(FDD) 준비 전략',
+    slug: 'startup-due-diligence',
+    category: 'venture',
+    excerpt: 'VC 및 사모펀드 실사 단계에서 발생하는 대표적인 밸류에이션 감액 요인과 선제적 회계 정비 방안을 공유합니다.',
+    publishedAt: '2026-09-25T09:00:00.000Z',
+    thumbnailUrl: '/images/advisory-office-v2.webp',
+    authorName: '박준혁 이사 공인회계사',
+    content: `
+      <p class="lead text-lg font-medium text-ink-secondary mb-8">
+        스타트업이 본격적인 스케일업 단계(시리즈 B 이상)에 진입할 때 기관 투자자들은 재무제표의 숫자뿐만 아니라 내부 통제, 세무 리스크, 스톡옵션 등 잠재 부채 요소를 심층적으로 들여다봅니다. 성공적인 라운드 클로징을 위한 실사 준비 체크리스트를 점검합니다.
+      </p>
+
+      <h2>1. 매출 인식 기준(K-IFRS 1115호)의 엄격한 적용</h2>
+      <p>
+        총액 매출과 순액 매출 구분, 마일스톤 기반 수익 인식 요건 충족 여부는 실사 과정에서 매출 에비타(EBITDA)를 크게 변동시키는 요인입니다. 고객 계약서 상의 권리와 의무를 회계 기준에 맞게 표준화해야 합니다.
+      </p>
+
+      <h2>2. 스톡옵션 및 RCPS(상환전환우선주) 평가</h2>
+      <p>
+        복합금융상품에 대한 파생상품 평가 손익 인식 및 주식보상비용 산정 오류는 감사 수정 분개로 이어져 투자 협상력을 떨어뜨릴 수 있습니다.
+      </p>
+    `,
+  },
+];
+
