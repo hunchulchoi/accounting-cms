@@ -1,0 +1,6 @@
+[
+  { "id": "Insight", "uid": "api::insight.insight", "label": "인사이트", "description": "칼럼과 리포트를 작성하고 발행합니다.", "createLabel": "글 작성", "icon": "Feather" },
+  { "id": "Member", "uid": "api::member.member", "label": "구성원", "description": "프로필, 주요 경력과 전문 분야를 관리합니다.", "createLabel": "구성원 등록", "icon": "User" },
+  { "id": "History", "uid": "api::history.history", "label": "법인 연혁", "description": "법인의 주요 성과와 연혁을 관리합니다.", "createLabel": "연혁 추가", "icon": "Clock" },
+  { "id": "Popup", "uid": "api::popup.popup", "label": "팝업·공지", "description": "공지의 게시 기간과 노출 여부를 설정합니다.", "createLabel": "공지 등록", "icon": "Bell" }
+]

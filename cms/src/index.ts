@@ -2,6 +2,7 @@ import type { Core } from '@strapi/strapi';
 import seedPublicPermissions from './bootstrap/public-permissions';
 import seedRevalidateWebhook from './bootstrap/revalidate-webhook';
 import searchIndexer from './bootstrap/search-indexer';
+import ensureAdminLayouts from './bootstrap/admin-layouts';
 
 export default {
   /**
@@ -20,6 +21,7 @@ export default {
    * run jobs, or perform some special logic.
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await ensureAdminLayouts(strapi);
     await seedPublicPermissions(strapi);
     await seedRevalidateWebhook(strapi);
     await searchIndexer(strapi);
