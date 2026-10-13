@@ -4,20 +4,20 @@
 
 | 이슈 | 수정 | 상태 |
 | --- | --- | --- |
-| #23 공개 데모 Super Admin | 별도 활성 Super Admin을 확인한 뒤 데모를 Editor로 낮추고 세션을 해제하는 트랜잭션 스크립트 준비. Editor의 네 콘텐츠 read/create/update/publish 권한도 보완 | 운영 관리자 이메일/계정 필요, 실제 역할 변경 미수행 |
+| #23 공개 데모 Super Admin | 사용자 명시적 승인 후 비공개 Super Admin 생성, 데모를 Editor로 낮추고 세션 해제. Editor의 네 콘텐츠 read/create/update/publish 권한도 보완 | 실제 DB 적용 및 역할 검증 완료 |
 | #24 저장형 XSS | HTML 파서의 명시적 허용 목록으로 인사이트 본문·구성원 소개를 정화. 검색 하이라이트에는 em만 허용, 일반 제목은 React 텍스트로 렌더링 | 구현·로컬 검증 완료 |
 | #25 구성원 URL 필터 | field 쿼리로 선택 상태 복원, 탭 클릭 시 URL 갱신, 다른 쿼리 유지 | 구현·브라우저 검증 완료 |
 | #26 가업승계 상담 분야 | 가업승계·상속증여 옵션 추가, 서버/폼에서 동일한 옵션 목록 사용 | 구현·브라우저 검증 완료 |
 | #27 법적 고지 404 | 개인정보처리방침·이용약관 페이지 및 폼의 정책 링크 추가 | 로컬 HTTP 200 확인 |
 | #28 보안 헤더 | CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy 설정 및 poweredByHeader 비활성화 | 로컬 HTTP 헤더 확인 |
 | #29 스팸·연락처 검증 | Turnstile 위젯, 서버 토큰/action/hostname 검증, 재시도 시 토큰 교체. 전화번호 pattern과 서버 형식/길이 검증 | 구현 완료, 운영 Turnstile 설정 필요 |
-| #30 테스트 요약 노출 | 알려진 slug와 테스트 문구가 모두 일치한 DB 초안·발행본의 요약 2행만 백업 후 교정 | DB 교정 완료, 검색 색인·캐시 갱신 승인 대기 |
+| #30 테스트 요약 노출 | 알려진 slug와 테스트 문구가 모두 일치한 DB 초안·발행본의 요약 2행만 백업 후 교정. 사용자 승인 후 해당 검색 문서 재색인 HTTP 200 | DB·색인 교정 완료, 사이트 ISR로 반영 확인 |
 | #31 로그인 문구·soft 404 | 버튼을 “관리자 로그인 화면 열기”로 변경. 일반 브라우저도 metadata를 먼저 완료하여 없는 글은 HTTP 404 | 로컬 HTTP 404 확인 |
 | #32 상담 접수 거짓 성공 | 수신 webhook 미설정/실패 시 성공 표시 중단, 개인정보 로그 출력 제거 | 구현·회귀 테스트 완료 |
 
 ## 검증
 
-- 웹 테스트 81개와 CMS 데이터/권한 수리 테스트 5개 통과.
+- 웹 테스트 81개와 CMS 데이터/권한 수리·비공개 관리자 생성 테스트 7개 통과.
 - 최종 `npm run build` 성공, TypeScript 검사 포함.
 - 로컬 프로덕션 HTTP: 없는 인사이트 404, `/legal/privacy` 및 `/legal/terms` 200.
 - 공통 헤더 존재, `X-Powered-By` 없음.
@@ -29,13 +29,15 @@
 
 ## 적용 조건 및 제한
 
-코드 변경은 로컬 main에 커밋했다. 이번 QA 수정 커밋은 아직 원격 푸시하지 않았다.
-이 프로젝트는 main 푸시가 Portainer 재배포를 유발하므로, 환경 변수와 아래 대기 항목을 함께 확인해야 한다.
+코드 변경을 main에 커밋하고 사용자 승인 후 원격에 푸시했다.
+사용자의 기존 배포 맥락에서 태그 푸시가 Portainer의 main 재배포를 트리거하므로, main과 배포 태그를 함께 푸시한다.
+배포 완료 여부는 운영 페이지 응답으로 확인하며, webhook 수신만으로 성공을 판단하지 않는다.
 
 ### 데모 권한
 
-실제 DB의 계정은 공개 데모 1개뿐이고 Super Admin이다. 유일한 계정을 낮추면 관리자 접근이 사라지므로
-별도 비공개 Super Admin 계정을 먼저 생성·활성화해야 한다. 이후:
+최초 확인 때 실제 DB에는 공개 데모 Super Admin 하나만 있었다. 사용자 명시적 승인 후 저장소 운영자의 이메일로
+비공개 활성 Super Admin을 생성했다. 임시 비밀번호는 git에서 제외된 `.superpowers/private-admin-credentials.json`에
+0600 권한으로 저장했고, DB에는 bcrypt 해시만 저장했다. 이메일은 발송하지 않았다. 이후 다음 절차를 적용했다:
 
 ```sh
 node scripts/restrict-demo-admin.cjs --owner-email PRIVATE_ADMIN_EMAIL --apply
@@ -56,8 +58,8 @@ node scripts/restrict-demo-admin.cjs --owner-email PRIVATE_ADMIN_EMAIL --apply
 
 `scripts/repair-insight-excerpt.cjs --apply` 실행으로 해당 글의 요약 2행을 교정했다.
 원본 요약 백업은 git에서 제외된 `.superpowers/excerpt-backup-*.json`에 저장했다.
-검색 색인에는 이전 문구가 남아 있음을 읽기 전용으로 확인했다.
-기존 OpenSearch의 해당 문서 재색인 및 insights 캐시 갱신은 자동 승인 검토가 외부 전송에 대한 명시적 승인 부족으로 거부하여 미수행했다.
+검색 색인에 이전 문구가 남아 있음을 확인한 뒤, 사용자 승인 후 기존 OpenSearch의 해당 문서를 재색인하여 HTTP 200을 확인했다.
+로컬에는 REVALIDATE_SECRET이 없어 직접 캐시 무효화는 호출하지 않았다. 사이트의 정기 ISR 갱신으로 반영을 확인한다.
 
 ### 법적 고지와 CSP
 
