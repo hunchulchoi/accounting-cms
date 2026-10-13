@@ -23,8 +23,8 @@ test('landing sections have streamlined and balanced vertical padding', () => {
   assert.match(statsBand, /py-12\s+sm:gap-8\s+sm:px-8\s+sm:py-16\s+lg:grid-cols-4\s+lg:px-10/);
   // LatestInsights: section rhythm py-16 sm:py-24
   assert.match(latestInsights, /py-16\s+sm:px-8\s+sm:py-24\s+lg:px-10/);
-  // CtaBanner: streamlined padding pb-16 sm:pb-20
-  assert.match(ctaBanner, /pb-16\s+sm:px-8\s+sm:pb-20\s+lg:px-10/);
+  // CtaBanner: full-bleed band rhythm py-16 sm:py-20
+  assert.match(ctaBanner, /px-5\s+py-16\s+sm:px-8\s+sm:py-20\s+lg:.*lg:px-10/);
 });
 
 test('sub-pages have consistent, refined container padding', () => {

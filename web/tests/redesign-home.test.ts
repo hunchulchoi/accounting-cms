@@ -27,3 +27,15 @@ test('home insights use featured plus stack layout', () => {
   );
   assert.match(insights, /insights\[0\]|featured|slice\(1\)/);
 });
+
+const cta = readFileSync(
+  new URL('../src/components/landing/CtaBanner.tsx', import.meta.url),
+  'utf8',
+);
+
+test('home CTA is full-bleed navy band with tactile button', () => {
+  assert.match(cta, /bg-primary/);
+  assert.match(cta, /btn-cta/);
+  assert.doesNotMatch(cta, /rounded-3xl bg-primary/);
+  assert.match(cta, /px-8|px-10/);
+});
