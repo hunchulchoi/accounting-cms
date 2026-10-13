@@ -14,6 +14,6 @@ test('demo modal displays account credentials and direct CMS login link', () => 
   assert.match(demoModal, /demo@firm\.kr/);
   assert.match(demoModal, /Demo1234!/);
   assert.match(demoModal, /복사/);
-  assert.match(demoModal, /바로 로그인/);
-  assert.match(demoModal, /demo-login\.html/);
+  assert.match(demoModal, /관리자 화면 바로 로그인하기/);
+  assert.match(demoModal, /href=\{adminUrl\}/);
 });

@@ -109,13 +109,13 @@ export function DemoLoginModal({ adminUrl }: DemoLoginModalProps) {
                 닫기
               </button>
               <a
-                href={`${adminUrl.replace(/\/admin\/?$/, '')}/demo-login.html`}
+                href={adminUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
                 className="inline-flex h-11 items-center justify-center rounded-[10px] bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
               >
-                1초 만에 바로 로그인 →
+                관리자 화면 바로 로그인하기 →
               </a>
             </div>
           </div>
