@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ctaItem } from '@/lib/nav';
 
 export function Hero() {
@@ -42,44 +43,27 @@ export function Hero() {
           </p>
         </div>
 
-        <div className="relative rounded-2xl border border-white/15 bg-white/[0.06] p-5 shadow-[0_24px_64px_-32px_rgba(0,0,0,0.55)] backdrop-blur-sm sm:p-7">
-          <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-5">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.16em] text-gold-soft">
-                ADVISORY, WITH CLARITY
-              </p>
-              <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
-                필요한 순간, 정확한 자문
-              </h2>
-            </div>
-            <span aria-hidden="true" className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-gold-soft">
-              ↗
-            </span>
-          </div>
-          <ul className="divide-y divide-white/10">
-            <li className="flex items-center gap-4 py-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-semibold text-gold-soft">01</span>
-              <div>
-                <h3 className="font-semibold">회계감사</h3>
-                <p className="mt-1 text-sm text-white/65">신뢰할 수 있는 재무 정보와 내부통제</p>
-              </div>
-            </li>
-            <li className="flex items-center gap-4 py-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-semibold text-gold-soft">02</span>
-              <div>
-                <h3 className="font-semibold">세무자문</h3>
-                <p className="mt-1 text-sm text-white/65">신고부터 세무 이슈 대응까지</p>
-              </div>
-            </li>
-            <li className="flex items-center gap-4 pt-5">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/10 text-sm font-semibold text-gold-soft">03</span>
-              <div>
-                <h3 className="font-semibold">재무자문</h3>
-                <p className="mt-1 text-sm text-white/65">기업 가치와 성장 기회를 함께 검토</p>
-              </div>
-            </li>
-          </ul>
-        </div>
+        <figure className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/15 bg-surface-alt shadow-[0_24px_64px_-32px_rgba(0,0,0,0.55)]">
+          <Image
+            src="/images/hero-advisory.webp"
+            alt="가상의 회계 자문 미팅 장면"
+            fill
+            priority
+            sizes="(min-width: 1024px) 42vw, (min-width: 640px) 80vw, 100vw"
+            className="object-cover"
+          />
+          <figcaption className="absolute inset-x-4 bottom-4 rounded-xl border border-white/20 bg-primary/90 p-5 text-ink-inverse shadow-lg backdrop-blur-sm sm:inset-x-6 sm:bottom-6 sm:p-6">
+            <p className="text-xs font-semibold tracking-[0.16em] text-gold-soft">
+              ADVISORY, WITH CLARITY
+            </p>
+            <h2 className="mt-2 text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
+              필요한 순간, 정확한 자문
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/80">
+              회계감사 · 세무자문 · 재무자문
+            </p>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );
