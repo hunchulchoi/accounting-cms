@@ -66,6 +66,7 @@ services:
       args:
         NEXT_PUBLIC_STRAPI_URL: https://accounting-cms.devfor.link
         NEXT_PUBLIC_SITE_URL: https://accounting.devfor.link
+        NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${NEXT_PUBLIC_TURNSTILE_SITE_KEY:-}
     restart: "no"
     init: true
     networks:
@@ -74,6 +75,8 @@ services:
       REVALIDATE_SECRET: ${REVALIDATE_SECRET}
       OPENSEARCH_URL: ${OPENSEARCH_URL}
       OPENSEARCH_INDEX: ${OPENSEARCH_INDEX}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      CONTACT_WEBHOOK_URL: ${CONTACT_WEBHOOK_URL:-}
     labels:
       sablier.enable: "true"
       sablier.group: accounting

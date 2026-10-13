@@ -91,7 +91,7 @@ export function ContactForm({ initialField, siteKey }: { initialField?: string; 
       </label>
 
       <input type="hidden" name="cf-turnstile-response" value={token} />
-      {siteKey ? <Turnstile siteKey={siteKey} onToken={setToken} /> :
+      {siteKey ? <Turnstile siteKey={siteKey} onToken={setToken} resetKey={state} /> :
         <p role="status" className="text-sm text-ink-secondary">온라인 상담 접수를 준비 중입니다. 대표전화나 이메일로 문의해 주세요.</p>}
 
       <button

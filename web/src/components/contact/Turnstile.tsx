@@ -11,20 +11,21 @@ declare global {
   }
 }
 
-export function Turnstile({ siteKey, onToken }: { siteKey: string; onToken(token: string): void }) {
+export function Turnstile({ siteKey, onToken, resetKey }: { siteKey: string; onToken(token: string): void; resetKey?: unknown }) {
   const container = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState(false);
   useEffect(() => {
     if (!ready || !window.turnstile || !container.current) return;
     const api = window.turnstile;
+    onToken('');
     const id = api.render(container.current, {
       sitekey: siteKey, action: 'contact', callback: token => { setError(false); onToken(token); },
       'expired-callback': () => onToken(''),
       'error-callback': () => { onToken(''); setError(true); },
     });
     return () => api.remove(id);
-  }, [ready, siteKey, onToken]);
+  }, [ready, siteKey, onToken, resetKey]);
   return <div>
     <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" strategy="afterInteractive" onReady={() => setReady(true)} onError={() => setError(true)} />
     <div ref={container} aria-label="상담 신청 보안 확인" />
