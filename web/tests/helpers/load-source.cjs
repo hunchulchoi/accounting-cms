@@ -14,6 +14,10 @@ module.exports = function loadSource(relative, mocks = {}) {
       const source = name.slice(2);
       for (const ext of ['.ts', '.tsx']) if (fs.existsSync(path.resolve(__dirname, '../../src', source + ext))) return module.exports(source + ext, mocks);
     }
+    if (name.startsWith('.')) {
+      const source = path.resolve(path.dirname(filename), name);
+      for (const ext of ['.ts', '.tsx']) if (fs.existsSync(source + ext)) return module.exports(source + ext, mocks);
+    }
     return baseRequire(name);
   };
   mod._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {

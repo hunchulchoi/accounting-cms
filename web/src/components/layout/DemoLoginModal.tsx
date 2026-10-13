@@ -60,7 +60,7 @@ export function DemoLoginModal({ adminUrl }: DemoLoginModalProps) {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="닫기"
-                className="flex h-9 w-9 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink-primary"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-ink-muted transition-colors hover:bg-surface-alt hover:text-ink-primary"
               >
                 ✕
               </button>
@@ -115,7 +115,7 @@ export function DemoLoginModal({ adminUrl }: DemoLoginModalProps) {
                 onClick={() => setOpen(false)}
                 className="inline-flex h-11 items-center justify-center rounded-[10px] bg-accent px-6 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
               >
-                관리자 화면 바로 로그인하기 →
+                관리자 로그인 화면 열기 →
               </a>
             </div>
           </div>
