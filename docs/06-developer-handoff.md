@@ -107,10 +107,12 @@ cd cms && node --test tests/*.test.js && npx tsc
 - 웹: Next.js 16.4.3 및 sanitize-html 2.18.1. 운영 npm audit 0건.
 - Strapi 5.57.0을 유지하고 CMS 간접 의존성의 MCP server 2.3.1, Axios 1.20.0, DOMPurify 3.4.17, Handlebars 4.7.10, markdown-it 14.3.3, Sharp 0.35.5, Undici 6.29.1, Vite 6.4.5, Zod 4.x 4.6.7, fast-uri 3.1.9를 고정했다.
 - Nodemailer 10.2.1은 Node >=20을 요구하는 변경 및 CJS/ESM 동시 배포를 확인했다. 현재 Node 22.23.4와 호환된다. webpack-dev-middleware 7.4.6은 Node >=18.12 및 memfs 4 요구 사항을 확인했다. 기존 Webpack 5 및 Node 22를 유지한다. 실제 CMS 빌드는 재배포에서 확인한다.
-- 공급자 주요 버전 전환이 필요한 잔여 항목: Strapi가 사용하는 Zod 3.25.76의 큰 컬렉션 메모리 소진(high), React Router 6.30.6의 라우팅/SSR 항목(moderate), stream-json 1.9.1(moderate). Strapi 내부 Zod 3를 Zod 4로 강제 대체하지 않았다. 따라서 CMS 전체 취약점 0건을 의미하지 않는다.
+- 상위 라이브러리의 호환 수정이 필요한 잔여 항목: Strapi가 사용하는 Zod 3.25.76의 큰 컬렉션 메모리 소진(high), React Router 6.30.6의 라우팅/SSR 항목(moderate), stream-json 1.9.1(moderate). 최신 Strapi 5.59.0도 koa-body/koa-session의 Zod 3, React Router 6 및 stream-json 1.9.1을 유지함을 공식 패키지 메타데이터에서 확인했다. Strapi 내부 Zod 3를 Zod 4로 강제 대체하지 않았다. 따라서 CMS 전체 취약점 0건을 의미하지 않는다.
 - 공식 npm bulk advisory API로 운영 잠금 파일을 직접 재점검해 잔여 3개 패키지를 확인했다. npm audit의 큰 Strapi 메타 취약점 계산은 장시간 응답이 없어 종료했다.
 - 호환성 검토 자료: https://github.com/nodemailer/nodemailer/releases/tag/v10.0.0 및 https://github.com/webpack/webpack-dev-middleware/releases/tag/v7.0.0.
 
 #### Sharp의 보안 라이브러리 사용 고정
 
 Alpine 3.24의 vips 8.18.2/librsvg 2.62.3 대신 Sharp 0.35.5의 musl용 보안 번들(libvips 패키지 1.3.4, librsvg 2.63.2)을 사용한다. 빌드의 `vips-dev`와 런타임의 `vips`/`vips-cpp` 설치를 제거하고 npm 설치에 `SHARP_IGNORE_GLOBAL_LIBVIPS=1`을 지정했다. 별도의 vips CLI 사용은 없다. 배포 후 Sharp의 librsvg 버전과 PNG/SVG 변환, 보조 Python 부재를 실제 컨테이너에서 확인해야 한다.
+
+CMS 설치와 prune에는 `--no-audit --no-fund`를 적용했다. 의존성 감사는 위에 기록한 공식 bulk advisory API 및 잠금 파일 점검으로 수행하며, 이미지 빌드에서 대규모 Strapi 메타 취약점 계산을 중복 실행하지 않는다.

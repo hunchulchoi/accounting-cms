@@ -5,9 +5,9 @@ ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 WORKDIR /opt/app
 COPY package.json package-lock.json ./
-RUN SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm ci --include=dev
+RUN SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm ci --include=dev --no-audit --no-fund
 COPY . .
-RUN npm run build && npm prune --omit=dev
+RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 
 # Runtime stage — targeted copies (no whole-tree chown/copy)
 FROM node:22.23.4-alpine
