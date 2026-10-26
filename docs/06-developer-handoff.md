@@ -110,3 +110,7 @@ cd cms && node --test tests/*.test.js && npx tsc
 - 공급자 주요 버전 전환이 필요한 잔여 항목: Strapi가 사용하는 Zod 3.25.76의 큰 컬렉션 메모리 소진(high), React Router 6.30.6의 라우팅/SSR 항목(moderate), stream-json 1.9.1(moderate). Strapi 내부 Zod 3를 Zod 4로 강제 대체하지 않았다. 따라서 CMS 전체 취약점 0건을 의미하지 않는다.
 - 공식 npm bulk advisory API로 운영 잠금 파일을 직접 재점검해 잔여 3개 패키지를 확인했다. npm audit의 큰 Strapi 메타 취약점 계산은 장시간 응답이 없어 종료했다.
 - 호환성 검토 자료: https://github.com/nodemailer/nodemailer/releases/tag/v10.0.0 및 https://github.com/webpack/webpack-dev-middleware/releases/tag/v7.0.0.
+
+#### Sharp의 보안 라이브러리 사용 고정
+
+Alpine 3.24의 vips 8.18.2/librsvg 2.62.3 대신 Sharp 0.35.5의 musl용 보안 번들(libvips 패키지 1.3.4, librsvg 2.63.2)을 사용한다. 빌드의 `vips-dev`와 런타임의 `vips`/`vips-cpp` 설치를 제거하고 npm 설치에 `SHARP_IGNORE_GLOBAL_LIBVIPS=1`을 지정했다. 별도의 vips CLI 사용은 없다. 배포 후 Sharp의 librsvg 버전과 PNG/SVG 변환, 보조 Python 부재를 실제 컨테이너에서 확인해야 한다.

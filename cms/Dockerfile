@@ -1,17 +1,16 @@
 # Build stage
 FROM node:22.23.4-alpine AS build
-RUN apk update && apk add --no-cache build-base gcc autoconf automake libtool zlib-dev libpng-dev vips-dev git > /dev/null 2>&1
+RUN apk update && apk add --no-cache build-base gcc autoconf automake libtool zlib-dev libpng-dev git > /dev/null 2>&1
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 WORKDIR /opt/app
 COPY package.json package-lock.json ./
-RUN npm ci --include=dev
+RUN SHARP_IGNORE_GLOBAL_LIBVIPS=1 npm ci --include=dev
 COPY . .
 RUN npm run build && npm prune --omit=dev
 
 # Runtime stage — targeted copies (no whole-tree chown/copy)
 FROM node:22.23.4-alpine
-RUN apk add --no-cache vips vips-cpp
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 WORKDIR /opt/app
