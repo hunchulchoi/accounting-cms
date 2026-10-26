@@ -1,5 +1,5 @@
 # Build stage
-FROM node:22-alpine AS build
+FROM node:22.23.4-alpine AS build
 RUN apk update && apk add --no-cache build-base gcc autoconf automake libtool zlib-dev libpng-dev vips-dev git > /dev/null 2>&1
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
@@ -10,8 +10,8 @@ COPY . .
 RUN npm run build && npm prune --omit=dev
 
 # Runtime stage — targeted copies (no whole-tree chown/copy)
-FROM node:22-alpine
-RUN apk add --no-cache vips-dev
+FROM node:22.23.4-alpine
+RUN apk add --no-cache vips vips-cpp
 ARG NODE_ENV=production
 ENV NODE_ENV=${NODE_ENV}
 WORKDIR /opt/app

@@ -1,5 +1,5 @@
 # Build stage
-FROM node:22-alpine AS build
+FROM node:22.23.4-alpine AS build
 WORKDIR /app
 ARG NEXT_PUBLIC_STRAPI_URL=http://localhost:1337
 ARG NEXT_PUBLIC_SITE_URL=http://localhost:3000
@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build
 
 # Runtime stage (standalone output)
-FROM node:22-alpine
+FROM node:22.23.4-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 # Next standalone binds to HOSTNAME; docker sets it to the container id,

@@ -93,3 +93,10 @@ cd cms && node --test tests/*.test.js && npx tsc
 - 클라이언트 공식 도메인 연결 (도메인/DNS 정보 확보 후 tunnel+traefik에
   추가하면 됨).
 - OpenSearch 검색 (#16-18) — Nori 인덱스·색인 워커·검색 UI.
+
+
+## 2026-10-26 런타임 보안 패치
+
+- CMS와 웹의 빌드·실행 Node.js 이미지를 `22.23.4-alpine`으로 고정했다.
+- CMS 실행 이미지에는 컴파일용 `vips-dev` 대신 `vips`, `vips-cpp` 실행 라이브러리만 설치한다. 기존 이미지에 들어 있던 불필요한 보조 Python 3.14.8 및 개발 의존성을 실행 환경에서 제외한다. 빌드 단계의 개발 라이브러리는 유지한다.
+- 배포 후 Node 버전·헬스체크와 Sharp의 PNG 생성 동작을 확인한다.
