@@ -100,3 +100,13 @@ cd cms && node --test tests/*.test.js && npx tsc
 - CMS와 웹의 빌드·실행 Node.js 이미지를 `22.23.4-alpine`으로 고정했다.
 - CMS 실행 이미지에는 컴파일용 `vips-dev` 대신 `vips`, `vips-cpp` 실행 라이브러리만 설치한다. 기존 이미지에 들어 있던 불필요한 보조 Python 3.14.8 및 개발 의존성을 실행 환경에서 제외한다. 빌드 단계의 개발 라이브러리는 유지한다.
 - 배포 후 Node 버전·헬스체크와 Sharp의 PNG 생성 동작을 확인한다.
+
+
+### 2026-10-26 추가 의존성 보안 패치
+
+- 웹: Next.js 16.4.3 및 sanitize-html 2.18.1. 운영 npm audit 0건.
+- Strapi 5.57.0을 유지하고 CMS 간접 의존성의 MCP server 2.3.1, Axios 1.20.0, DOMPurify 3.4.17, Handlebars 4.7.10, markdown-it 14.3.3, Sharp 0.35.5, Undici 6.29.1, Vite 6.4.5, Zod 4.x 4.6.7, fast-uri 3.1.9를 고정했다.
+- Nodemailer 10.2.1은 Node >=20을 요구하는 변경 및 CJS/ESM 동시 배포를 확인했다. 현재 Node 22.23.4와 호환된다. webpack-dev-middleware 7.4.6은 Node >=18.12 및 memfs 4 요구 사항을 확인했다. 기존 Webpack 5 및 Node 22를 유지한다. 실제 CMS 빌드는 재배포에서 확인한다.
+- 공급자 주요 버전 전환이 필요한 잔여 항목: Strapi가 사용하는 Zod 3.25.76의 큰 컬렉션 메모리 소진(high), React Router 6.30.6의 라우팅/SSR 항목(moderate), stream-json 1.9.1(moderate). Strapi 내부 Zod 3를 Zod 4로 강제 대체하지 않았다. 따라서 CMS 전체 취약점 0건을 의미하지 않는다.
+- 공식 npm bulk advisory API로 운영 잠금 파일을 직접 재점검해 잔여 3개 패키지를 확인했다. npm audit의 큰 Strapi 메타 취약점 계산은 장시간 응답이 없어 종료했다.
+- 호환성 검토 자료: https://github.com/nodemailer/nodemailer/releases/tag/v10.0.0 및 https://github.com/webpack/webpack-dev-middleware/releases/tag/v7.0.0.

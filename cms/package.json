@@ -39,5 +39,19 @@
   "strapi": {
     "uuid": "2220d3f5-25f0-40fa-9eb4-2ef85f25068a",
     "installId": "cb092ad214a94fa9186f33c24513c8f0ec0a753bcefe2fa86ac6edc5d86ee91c"
+  },
+  "overrides": {
+    "@modelcontextprotocol/server": "2.3.1",
+    "axios": "1.20.0",
+    "dompurify": "3.4.17",
+    "handlebars": "4.7.10",
+    "markdown-it": "14.3.3",
+    "sharp": "0.35.5",
+    "undici": "6.29.1",
+    "vite": "6.4.5",
+    "zod@^4.0.0": "4.6.7",
+    "fast-uri": "3.1.9",
+    "nodemailer": "10.2.1",
+    "webpack-dev-middleware": "7.4.6"
   }
 }
